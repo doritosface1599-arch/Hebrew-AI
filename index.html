@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Gematria & Hebrew AI • גימטריה ועברית</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -10,8 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="apple-touch-icon" href="apple-touch-icon.JPEG?v=1">
-<link rel="icon" type="image/jpeg" href="apple-touch-icon.JPEG?v=1">
+
+  <link rel="apple-touch-icon" href="apple-touch-icon.JPEG?v=1">
+  <link rel="icon" type="image/jpeg" href="apple-touch-icon.JPEG?v=1">
+
   <style>
     :root {
       --bg-deep: #041226;
@@ -56,13 +58,8 @@
       transition: background 0.5s ease, color 0.4s ease;
     }
 
-    .hebrew-font {
-      font-family: "Heebo", "Frank Ruhl Libre", sans-serif;
-    }
-
-    .hebrew-serif {
-      font-family: "Frank Ruhl Libre", "Heebo", serif;
-    }
+    .hebrew-font { font-family: "Heebo", "Frank Ruhl Libre", sans-serif; }
+    .hebrew-serif { font-family: "Frank Ruhl Libre", "Heebo", serif; }
 
     /* Ambient iOS 26 Liquid Mesh Background */
     .liquid-mesh {
@@ -77,7 +74,6 @@
         radial-gradient(circle at 74% 82%, rgba(62, 214, 168, 0.28) 0%, transparent 50%),
         radial-gradient(circle at 22% 88%, rgba(11, 45, 92, 0.65) 0%, transparent 55%),
         linear-gradient(145deg, #041226 0%, #071F3E 45%, #06282B 100%);
-      transition: opacity 0.5s ease;
     }
 
     body.light-glass .liquid-mesh {
@@ -96,39 +92,9 @@
       opacity: 0.48;
       animation: floatOrb 18s ease-in-out infinite alternate;
     }
-
-    .orb-1 {
-      width: 42vw;
-      height: 42vw;
-      max-width: 520px;
-      max-height: 520px;
-      background: radial-gradient(circle, #1E6BE6, #0B2D5C);
-      top: -10%;
-      left: -8%;
-    }
-
-    .orb-2 {
-      width: 38vw;
-      height: 38vw;
-      max-width: 480px;
-      max-height: 480px;
-      background: radial-gradient(circle, #3ED6A8, #0D6E5E);
-      bottom: -8%;
-      right: -6%;
-      animation-delay: -6s;
-    }
-
-    .orb-3 {
-      width: 30vw;
-      height: 30vw;
-      max-width: 380px;
-      max-height: 380px;
-      background: radial-gradient(circle, #5BA4F5, #16A085);
-      top: 42%;
-      left: 38%;
-      opacity: 0.25;
-      animation-delay: -11s;
-    }
+    .orb-1 { width: 42vw; height: 42vw; max-width: 520px; max-height: 520px; background: radial-gradient(circle, #1E6BE6, #0B2D5C); top: -10%; left: -8%; }
+    .orb-2 { width: 38vw; height: 38vw; max-width: 480px; max-height: 480px; background: radial-gradient(circle, #3ED6A8, #0D6E5E); bottom: -8%; right: -6%; animation-delay: -6s; }
+    .orb-3 { width: 30vw; height: 30vw; max-width: 380px; max-height: 380px; background: radial-gradient(circle, #5BA4F5, #16A085); top: 42%; left: 38%; opacity: 0.25; animation-delay: -11s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
@@ -143,10 +109,7 @@
       -webkit-backdrop-filter: blur(28px) saturate(180%);
       border: 1px solid var(--glass-border);
       border-top: 1px solid var(--glass-specular);
-      box-shadow:
-        0 12px 36px rgba(0, 10, 28, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+      box-shadow: 0 12px 36px rgba(0, 10, 28, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .liquid-glass-pill {
@@ -156,24 +119,12 @@
       border: 1px solid var(--glass-border);
       border-top: 1px solid var(--glass-specular);
       border-radius: 9999px;
-      box-shadow:
-        0 8px 24px rgba(0, 10, 28, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 10, 28, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-
-    .liquid-glass-pill:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
-    }
-
-    body.light-glass .liquid-glass-pill:hover {
-      background: rgba(255, 255, 255, 0.92);
-    }
-
-    .liquid-glass-pill:active {
-      transform: scale(0.96);
-    }
+    .liquid-glass-pill:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+    body.light-glass .liquid-glass-pill:hover { background: rgba(255, 255, 255, 0.92); }
+    .liquid-glass-pill:active { transform: scale(0.96); }
 
     /* User Message Pill Bubble */
     .user-pill-bubble {
@@ -182,212 +133,197 @@
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.32);
       border-top: 1px solid rgba(255, 255, 255, 0.62);
-      box-shadow:
-        0 8px 24px rgba(11, 45, 92, 0.35),
-        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 24px rgba(11, 45, 92, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
       color: #FFFFFF;
       border-radius: 24px;
     }
+    .user-pill-bubble.short-pill { border-radius: 9999px; }
 
-    .user-pill-bubble.short-pill {
-      border-radius: 9999px;
-    }
-
-    /* AI Glow Avatar */
     .ai-avatar {
       background: linear-gradient(135deg, #1E6BE6 0%, #16A085 60%, #3ED6A8 100%);
       border: 1px solid rgba(255, 255, 255, 0.55);
       box-shadow: 0 0 18px rgba(62, 214, 168, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
     }
 
-    /* Send Button Glow */
     .send-btn {
       background: linear-gradient(135deg, #1E6BE6 0%, #16A085 100%);
       border: 1px solid rgba(255, 255, 255, 0.45);
       box-shadow: 0 6px 20px rgba(22, 160, 133, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
+    .send-btn:hover:not(:disabled) { transform: scale(1.06); }
+    .send-btn:active:not(:disabled) { transform: scale(0.94); }
+    .send-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    .send-btn:hover:not(:disabled) {
-      transform: scale(1.06);
-      box-shadow: 0 8px 26px rgba(62, 214, 168, 0.55);
-    }
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 9999px; }
 
-    .send-btn:active:not(:disabled) {
-      transform: scale(0.94);
-    }
-
-    .send-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-
-    /* Custom Scrollbar */
-    .chat-scroll::-webkit-scrollbar {
-      width: 6px;
-    }
-    .chat-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .chat-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.18);
-      border-radius: 9999px;
-    }
-    body.light-glass .chat-scroll::-webkit-scrollbar-thumb {
-      background: rgba(11, 45, 92, 0.18);
-    }
-
-    /* Message entrance animation */
     @keyframes msgIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .msg-animate {
-      animation: msgIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .msg-animate { animation: msgIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Liquid Glass Typing Dots */
     @keyframes liquidPulse {
       0%, 80%, 100% { transform: scale(0.75); opacity: 0.45; }
       40% { transform: scale(1.2); opacity: 1; }
     }
     .typing-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
+      width: 8px; height: 8px; border-radius: 9999px;
       background: linear-gradient(135deg, #5BA4F5, #3ED6A8);
-      box-shadow: 0 0 10px rgba(62, 214, 168, 0.65);
       animation: liquidPulse 1.3s infinite ease-in-out;
     }
     .typing-dot:nth-child(2) { animation-delay: 0.18s; }
     .typing-dot:nth-child(3) { animation-delay: 0.36s; }
 
-    /* Modal Spring */
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .modal-spring {
-      animation: modalIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .modal-spring { animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Formatted AI Markdown Styles */
+    /* Sidebar Slide */
+    .sidebar-drawer {
+      transform: translateX(-105%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar-drawer.open { transform: translateX(0); }
+
+    /* Safe Area Insets for iOS */
+    .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(0.85rem, env(safe-area-inset-bottom)); }
+
+    /* AI Markdown */
     .ai-prose p { margin-bottom: 0.65rem; line-height: 1.62; }
     .ai-prose p:last-child { margin-bottom: 0; }
     .ai-prose strong { color: #93C5FD; font-weight: 600; }
     body.light-glass .ai-prose strong { color: #0B2D5C; }
     .ai-prose ul, .ai-prose ol { margin: 0.5rem 0 0.75rem 1.25rem; list-style: disc; }
     .ai-prose li { margin-bottom: 0.35rem; line-height: 1.55; }
-    .ai-prose h3, .ai-prose h4 {
-      font-weight: 600;
-      margin-top: 0.85rem;
-      margin-bottom: 0.4rem;
-      color: #6EE7B7;
-    }
-    body.light-glass .ai-prose h3, body.light-glass .ai-prose h4 {
-      color: #0D6E5E;
-    }
-    .ai-prose code {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 0.12rem 0.4rem;
-      border-radius: 8px;
-      font-size: 0.9em;
-    }
-    body.light-glass .ai-prose code {
-      background: rgba(11, 45, 92, 0.08);
-    }
-    .ai-prose table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      margin: 0.75rem 0;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      background: rgba(0, 0, 0, 0.14);
-      font-size: 0.875rem;
-    }
-    body.light-glass .ai-prose table {
-      background: rgba(255, 255, 255, 0.5);
-    }
-    .ai-prose th, .ai-prose td {
-      padding: 0.5rem 0.75rem;
-      border-bottom: 1px solid var(--glass-border);
-      text-align: left;
-    }
-    .ai-prose th {
-      background: rgba(30, 107, 230, 0.22);
-      font-weight: 600;
-    }
+    .ai-prose h3 { font-weight: 600; margin-top: 0.85rem; margin-bottom: 0.4rem; color: #6EE7B7; }
+    body.light-glass .ai-prose h3 { color: #0D6E5E; }
+    .ai-prose code { background: rgba(255, 255, 255, 0.12); padding: 0.12rem 0.4rem; border-radius: 8px; font-size: 0.9em; }
+    .ai-prose table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.75rem 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.14); font-size: 0.875rem; }
+    .ai-prose th, .ai-prose td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--glass-border); text-align: left; }
+    .ai-prose th { background: rgba(30, 107, 230, 0.22); font-weight: 600; }
     .ai-prose tr:last-child td { border-bottom: none; }
   </style>
 </head>
 <body>
-  <!-- Ambient Liquid Mesh Background -->
+  <!-- Ambient Background -->
   <div class="liquid-mesh">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
+  <!-- Sidebar Backdrop Overlay -->
+  <div id="sidebarBackdrop" class="hidden fixed inset-0 z-30 bg-black/45 backdrop-blur-sm transition-opacity"></div>
+
+  <!-- Slide-over Chat History Sidebar -->
+  <aside id="historySidebar" class="sidebar-drawer fixed top-0 left-0 bottom-0 z-40 w-[82vw] max-w-[310px] liquid-glass safe-top safe-bottom flex flex-col px-3 border-r border-white/20">
+    <!-- Top Brand + New Chat -->
+    <div class="flex items-center justify-between mb-3 px-1">
+      <div class="flex items-center gap-2">
+        <div class="ai-avatar w-8 h-8 rounded-full flex items-center justify-center">
+          <span class="hebrew-serif text-base font-bold text-white leading-none">ג</span>
+        </div>
+        <span class="font-semibold text-sm tracking-tight">Recent Chats</span>
+      </div>
+      <button id="closeSidebarBtn" class="liquid-glass-pill w-8 h-8 flex items-center justify-center cursor-pointer" title="Close">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <button id="sidebarNewChatBtn" class="send-btn w-full py-2.5 px-4 rounded-full text-sm font-semibold text-white flex items-center justify-center gap-2 mb-4 cursor-pointer">
+      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>New Chat</span>
+    </button>
+
+    <!-- Scrollable Chat History List -->
+    <div id="chatHistoryList" class="chat-scroll flex-1 overflow-y-auto space-y-4 pr-1">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Bottom Quick Controls: Memory & Settings -->
+    <div class="pt-3 mt-2 border-t border-white/15 flex flex-col gap-2">
+      <button id="openMemoryFromSidebar" class="liquid-glass-pill w-full py-2.5 px-3.5 text-xs font-medium flex items-center justify-between cursor-pointer">
+        <span class="flex items-center gap-2">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" />
+            <path d="M9 21h6" />
+          </svg>
+          <span>Long-Term Memory</span>
+        </span>
+        <span id="sidebarMemoryCount" class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-[10px]">0</span>
+      </button>
+
+      <button id="openSettingsFromSidebar" class="liquid-glass-pill w-full py-2.5 px-3.5 text-xs font-medium flex items-center gap-2 cursor-pointer">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Settings & API Key</span>
+      </button>
+    </div>
+  </aside>
+
   <!-- Main App Shell -->
   <div class="relative z-10 flex flex-col h-full w-full">
 
     <!-- Authentic iOS 26 Dynamic Top Navigation Bar -->
-    <header class="shrink-0 px-3 sm:px-5 pt-3 pb-2 z-20">
-      <div class="liquid-glass max-w-5xl mx-auto rounded-full px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
-        <!-- Left: Brand Identity -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="ai-avatar w-9 h-9 rounded-full flex items-center justify-center shrink-0">
-            <!-- Star of David Inline SVG -->
-            <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
-              <polygon points="12,3 20,17 4,17" />
-              <polygon points="12,21 20,7 4,7" />
+    <header class="shrink-0 px-3 sm:px-5 safe-top pb-2 z-20">
+      <div class="liquid-glass max-w-5xl mx-auto rounded-full px-2.5 sm:px-4 py-2 flex items-center justify-between gap-2">
+        <!-- Left: Sidebar Toggle + Brand -->
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="openSidebarBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center shrink-0 cursor-pointer" title="Recent Chats">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="15" y2="12" />
+              <line x1="4" y1="17" x2="18" y2="17" />
             </svg>
-          </div>
+          </button>
+
           <div class="leading-tight min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="font-semibold text-sm sm:text-base tracking-tight truncate">Gematria & Hebrew AI</h1>
-              <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-400/20 text-emerald-200 border border-emerald-300/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
-                iOS 26 Glass
-              </span>
-            </div>
-            <p class="hebrew-font text-[11px] opacity-75 truncate" dir="rtl">גימטריה ועברית • חכמת האותיות</p>
+            <h1 id="activeChatTitle" class="font-semibold text-sm sm:text-base tracking-tight truncate">Gematria & Hebrew AI</h1>
+            <p class="hebrew-font text-[10px] sm:text-[11px] opacity-75 truncate" dir="rtl">גימטריה ועברית • זיכרון חכם</p>
           </div>
         </div>
 
         <!-- Right: Action Pills -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Live Gematria Calculator Pill -->
-          <button id="openCalcBtn" class="liquid-glass-pill px-3 py-1.5 text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer" title="Open Live Gematria Calculator">
-            <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="2" width="16" height="20" rx="3" />
-              <line x1="8" y1="6" x2="16" y2="6" />
-              <line x1="8" y1="11" x2="10" y2="11" />
-              <line x1="14" y1="11" x2="16" y2="11" />
-              <line x1="8" y1="15" x2="10" y2="15" />
-              <line x1="14" y1="15" x2="16" y2="15" />
-            </svg>
-            <span class="hidden sm:inline">Calculator</span>
-            <span class="hebrew-font text-xs opacity-80">א=1</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="openCalcBtn" class="liquid-glass-pill px-2.5 sm:px-3 py-1.5 text-xs font-medium flex items-center gap-1 cursor-pointer" title="Live Gematria Calculator">
+            <span class="hebrew-font text-emerald-300 font-bold">א=1</span>
+            <span class="hidden sm:inline">Calc</span>
           </button>
 
-          <!-- Theme Toggle -->
-          <button id="themeToggleBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer" title="Toggle Light/Dark Liquid Glass">
+          <button id="openMemoryBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer relative" title="Long-Term Memory">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" />
+              <path d="M9 21h6" />
+            </svg>
+            <span id="headerMemoryDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-300"></span>
+          </button>
+
+          <button id="openSettingsBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer" title="Settings & API Key">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+
+          <button id="themeToggleBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer" title="Toggle Theme">
             <svg id="themeIconSun" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
             </svg>
             <svg id="themeIconMoon" viewBox="0 0 24 24" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-          </button>
-
-          <!-- New Chat Button -->
-          <button id="newChatBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer" title="New Conversation">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 5v14M5 12h14" />
             </svg>
           </button>
         </div>
@@ -397,96 +333,53 @@
     <!-- Scrollable Chat Conversation Area -->
     <main id="chatContainer" class="chat-scroll flex-1 overflow-y-auto px-3 sm:px-5 pb-36 pt-3">
       <div id="chatMessages" class="max-w-3xl mx-auto flex flex-col gap-5">
-
-        <!-- Welcome Hero State -->
-        <div id="welcomeState" class="flex flex-col items-center text-center pt-8 sm:pt-14 pb-6 px-2 msg-animate">
-          <div class="ai-avatar w-16 h-16 rounded-full flex items-center justify-center mb-5">
-            <span class="hebrew-serif text-3xl font-bold text-white leading-none">א</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-            Shalom! Welcome to Gematria AI
-          </h2>
-          <p class="hebrew-font text-lg text-emerald-300 mb-3" dir="rtl">שלום! שאל כל דבר על גימטריה, עברית ותורה</p>
-          <p class="text-sm sm:text-base max-w-lg leading-relaxed mb-8" style="color: var(--text-secondary);">
-            Ask about Hebrew roots, niqqud, Torah verses, Kabbalistic meanings, or calculate Gematria using Mispar Hechrechi, Siduri, and Katan. You can also upload a photo of any Hebrew text to translate and analyze it.
-          </p>
-
-          <!-- Quick-Start Suggestion Pills -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl">
-            <button class="quick-pill liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer" data-prompt="Calculate the Gematria of שלום (Shalom) and explain its deeper meaning.">
-              <span class="text-lg">🕊️</span>
-              <span>Calculate Gematria of <span class="hebrew-font font-semibold" dir="rtl">שלום</span> (Shalom)</span>
-            </button>
-            <button class="quick-pill liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer" data-prompt="What does חי (Chai = 18) mean in Judaism and what words share its Gematria?">
-              <span class="text-lg">✨</span>
-              <span>What does <span class="hebrew-font font-semibold" dir="rtl">חי</span> (Chai = 18) mean?</span>
-            </button>
-            <button class="quick-pill liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer" data-prompt="Explain the 22 Hebrew letters and their Alef-Bet numerical values.">
-              <span class="text-lg">📜</span>
-              <span>Explain the 22 Hebrew letters</span>
-            </button>
-            <button class="quick-pill liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer" data-prompt="Compare Mispar Hechrechi, Mispar Siduri, and Mispar Katan with examples.">
-              <span class="text-lg">🔢</span>
-              <span>Compare Hechrechi vs. Katan</span>
-            </button>
-          </div>
-        </div>
-
+        <!-- Populated dynamically -->
       </div>
     </main>
 
     <!-- Floating iOS 26 Liquid Glass Input Dock -->
-    <footer class="fixed bottom-0 left-0 right-0 z-20 px-3 sm:px-5 pb-4 pt-2 pointer-events-none">
+    <footer class="fixed bottom-0 left-0 right-0 z-20 px-3 sm:px-5 safe-bottom pt-2 pointer-events-none">
       <div class="max-w-3xl mx-auto pointer-events-auto flex flex-col gap-2">
 
-        <!-- Image Preview Pill (hidden until photo selected) -->
+        <!-- Image Preview Pill -->
         <div id="imagePreviewBar" class="hidden liquid-glass-pill self-start px-2.5 py-2 flex items-center gap-2.5">
-          <img id="imagePreviewThumb" src="" alt="Uploaded preview" class="w-10 h-10 rounded-xl object-cover border border-white/30" />
+          <img id="imagePreviewThumb" src="" alt="Preview" class="w-10 h-10 rounded-xl object-cover border border-white/30" />
           <div class="text-xs pr-1">
             <p class="font-medium truncate max-w-[160px]" id="imagePreviewName">photo.jpg</p>
-            <p class="opacity-70 text-[10px]">Ready to analyze Hebrew text</p>
+            <p class="opacity-70 text-[10px]">Ready to analyze</p>
           </div>
-          <button id="removeImageBtn" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer" title="Remove photo">
-            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
+          <button id="removeImageBtn" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12" /></svg>
           </button>
         </div>
 
-        <!-- Inline Quick Hebrew Keyboard Strip (toggleable) -->
-        <div id="quickHebrewStrip" class="hidden liquid-glass rounded-2xl p-2 flex flex-wrap gap-1 justify-center" dir="rtl">
-          <!-- Populated by JS -->
-        </div>
+        <!-- Inline Quick Hebrew Keyboard Strip -->
+        <div id="quickHebrewStrip" class="hidden liquid-glass rounded-2xl p-2 flex flex-wrap gap-1 justify-center" dir="rtl"></div>
 
         <!-- Main Pill Input Bar -->
         <div class="liquid-glass rounded-[30px] px-2.5 py-2 flex items-end gap-2 shadow-2xl">
-          <!-- Hidden File Input -->
           <input type="file" id="photoInput" accept="image/*" class="hidden" />
 
-          <!-- Photo Upload Button -->
-          <button id="uploadPhotoBtn" class="liquid-glass-pill w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer" title="Upload a photo of Hebrew text">
+          <button id="uploadPhotoBtn" class="liquid-glass-pill w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer" title="Upload photo">
             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9">
               <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
             </svg>
           </button>
 
-          <!-- Hebrew Quick Keyboard Toggle -->
-          <button id="toggleHebrewKbBtn" class="liquid-glass-pill w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer hebrew-font font-bold text-base" title="Quick Hebrew Letters">
+          <button id="toggleHebrewKbBtn" class="liquid-glass-pill w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer hebrew-font font-bold text-base" title="Hebrew Letters">
             אב
           </button>
 
-          <!-- Auto-expanding Textarea -->
           <textarea
             id="chatInput"
             rows="1"
             dir="auto"
-            placeholder="Ask about Gematria, Hebrew, or upload a photo..."
+            placeholder="Ask anything about Gematria or Hebrew..."
             class="flex-1 bg-transparent border-0 outline-none resize-none text-sm sm:text-base py-2 px-1 max-h-32 leading-snug placeholder:opacity-60"
             style="color: var(--text-primary);"
           ></textarea>
 
-          <!-- Circular Glowing Send Button -->
-          <button id="sendBtn" class="send-btn w-10 h-10 rounded-full shrink-0 flex items-center justify-center cursor-pointer text-white" title="Send message">
+          <button id="sendBtn" class="send-btn w-10 h-10 rounded-full shrink-0 flex items-center justify-center cursor-pointer text-white" title="Send">
             <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="19" x2="12" y2="5" />
               <polyline points="5 12 12 5 19 12" />
@@ -495,16 +388,90 @@
         </div>
 
         <p class="text-center text-[10px] opacity-55">
-          Gematria & Hebrew AI • Built-in Gematria engine + Gemini Multimodal
+          Chats & Long-Term Memory stay saved privately on this device
         </p>
       </div>
     </footer>
   </div>
 
+  <!-- Long-Term Memory Modal -->
+  <div id="memoryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-md">
+    <div class="liquid-glass modal-spring w-full max-w-lg rounded-[32px] p-5 sm:p-6 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-lg font-semibold flex items-center gap-2">
+            <span>Long-Term Memory</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-400/20 text-emerald-200">Active</span>
+          </h3>
+          <p class="text-xs opacity-70">Facts remembered across every chat. Try saying "Remember that I prefer Mispar Katan."</p>
+        </div>
+        <button id="closeMemoryBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center cursor-pointer">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <!-- Add new memory -->
+      <div class="flex gap-2 mb-4">
+        <input id="newMemoryInput" type="text" placeholder="Add a note (e.g. I'm learning Biblical Hebrew)..." class="liquid-glass rounded-full px-4 py-2.5 text-sm flex-1 outline-none bg-transparent" style="color: var(--text-primary);" />
+        <button id="addMemoryBtn" class="send-btn px-4 py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer shrink-0">Save</button>
+      </div>
+
+      <!-- Memory List -->
+      <div id="memoryList" class="chat-scroll flex-1 overflow-y-auto space-y-2 pr-1 min-h-[120px]">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Toggle Memory On/Off -->
+      <div class="pt-3 mt-3 border-t border-white/15 flex items-center justify-between">
+        <label class="text-xs font-medium flex items-center gap-2 cursor-pointer">
+          <input id="memoryEnabledToggle" type="checkbox" class="accent-emerald-400 w-4 h-4" />
+          <span>Use Memory in AI replies</span>
+        </label>
+        <button id="clearMemoryBtn" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & API Key Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-md">
+    <div class="liquid-glass modal-spring w-full max-w-md rounded-[32px] p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-semibold">Settings</h3>
+          <p class="text-xs opacity-70">Configure Gemini API & saved data</p>
+        </div>
+        <button id="closeSettingsBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center cursor-pointer">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium opacity-80 mb-1.5">Gemini API Key (saved only on this device)</label>
+          <input id="apiKeyInput" type="password" placeholder="Paste AIza... key here (optional)" class="liquid-glass w-full rounded-2xl px-4 py-2.5 text-sm outline-none bg-transparent" style="color: var(--text-primary);" />
+          <p class="text-[10px] opacity-60 mt-1">Without a key, the built-in Gematria engine still answers Hebrew & Gematria math instantly.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium opacity-80 mb-1.5">Gemini Model</label>
+          <input id="modelInput" type="text" placeholder="gemini-2.5-flash" class="liquid-glass w-full rounded-2xl px-4 py-2.5 text-sm outline-none bg-transparent" style="color: var(--text-primary);" />
+        </div>
+
+        <button id="saveSettingsBtn" class="send-btn w-full py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer">
+          Save Settings
+        </button>
+
+        <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+          <button id="exportDataBtn" class="liquid-glass-pill flex-1 py-2 text-xs font-medium cursor-pointer">Export Chats</button>
+          <button id="wipeAllDataBtn" class="liquid-glass-pill flex-1 py-2 text-xs font-medium text-rose-300 cursor-pointer">Reset App</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Live Gematria Calculator Modal -->
-  <div id="calcModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/45 backdrop-blur-md">
+  <div id="calcModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-md">
     <div class="liquid-glass modal-spring w-full max-w-xl rounded-[32px] p-5 sm:p-6 max-h-[90vh] overflow-y-auto chat-scroll">
-      <!-- Header -->
       <div class="flex items-center justify-between mb-4">
         <div>
           <h3 class="text-lg font-semibold flex items-center gap-2">
@@ -514,26 +481,15 @@
           <p class="text-xs opacity-70">Type Hebrew or tap letters below for instant breakdowns</p>
         </div>
         <button id="closeCalcBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center cursor-pointer">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
         </button>
       </div>
 
-      <!-- Hebrew Input -->
       <div class="liquid-glass rounded-2xl px-4 py-3 flex items-center gap-2 mb-4">
-        <input
-          id="calcInput"
-          type="text"
-          dir="rtl"
-          placeholder="הקלד מילה בעברית (e.g. שלום)"
-          class="hebrew-font text-2xl bg-transparent border-0 outline-none flex-1 placeholder:text-sm placeholder:opacity-50"
-          style="color: var(--text-primary);"
-        />
+        <input id="calcInput" type="text" dir="rtl" placeholder="הקלד מילה בעברית (e.g. שלום)" class="hebrew-font text-2xl bg-transparent border-0 outline-none flex-1 placeholder:text-sm placeholder:opacity-50" style="color: var(--text-primary);" />
         <button id="calcClearBtn" class="text-xs px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer">Clear</button>
       </div>
 
-      <!-- Three Calculation Method Cards -->
       <div class="grid grid-cols-3 gap-2.5 mb-4">
         <div class="liquid-glass rounded-2xl p-3 text-center">
           <div class="text-[11px] opacity-70 mb-1">Standard</div>
@@ -552,92 +508,97 @@
         </div>
       </div>
 
-      <!-- Letter-by-Letter Breakdown Pills -->
       <div class="mb-4">
         <div class="text-xs font-medium opacity-75 mb-2">Letter Breakdown</div>
-        <div id="calcBreakdown" class="flex flex-wrap gap-1.5 min-h-[40px]" dir="rtl">
-          <span class="text-xs opacity-50" dir="ltr">Enter Hebrew letters to see each letter's value...</span>
-        </div>
+        <div id="calcBreakdown" class="flex flex-wrap gap-1.5 min-h-[40px]" dir="rtl"></div>
       </div>
 
-      <!-- On-Screen Hebrew Keyboard -->
       <div class="mb-5">
         <div class="text-xs font-medium opacity-75 mb-2">On-Screen Hebrew Keyboard</div>
         <div id="calcKeyboard" class="flex flex-wrap gap-1.5 justify-center" dir="rtl"></div>
       </div>
 
-      <!-- Send to Chat Action -->
       <button id="sendCalcToChatBtn" class="send-btn w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer flex items-center justify-center gap-2">
         <span>Ask AI About This Word</span>
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
       </button>
     </div>
   </div>
 
-  <!-- Toast Notification (replaces alert()) -->
-  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] liquid-glass-pill px-4 py-2 text-xs font-medium shadow-xl"></div>
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] liquid-glass-pill px-4 py-2 text-xs font-medium shadow-xl whitespace-nowrap"></div>
 
   <script>
     // =========================================================
-    // 1. HEBREW GEMATRIA ENGINE (Always-accurate local math)
+    // 1. STORAGE KEYS & STATE
     // =========================================================
+    const STORE_CHATS = 'gematria_ai_chats_v2';
+    const STORE_ACTIVE = 'gematria_ai_active_v2';
+    const STORE_MEMORY = 'gematria_ai_memory_v2';
+    const STORE_SETTINGS = 'gematria_ai_settings_v2';
+
     const HEBREW_DATA = {
-      'א': { name: 'Alef', val: 1, ord: 1 },
-      'ב': { name: 'Bet', val: 2, ord: 2 },
-      'ג': { name: 'Gimel', val: 3, ord: 3 },
-      'ד': { name: 'Dalet', val: 4, ord: 4 },
-      'ה': { name: 'He', val: 5, ord: 5 },
-      'ו': { name: 'Vav', val: 6, ord: 6 },
-      'ז': { name: 'Zayin', val: 7, ord: 7 },
-      'ח': { name: 'Chet', val: 8, ord: 8 },
-      'ט': { name: 'Tet', val: 9, ord: 9 },
-      'י': { name: 'Yod', val: 10, ord: 10 },
-      'כ': { name: 'Kaf', val: 20, ord: 11 },
-      'ך': { name: 'Kaf Sofit', val: 20, ord: 11 },
-      'ל': { name: 'Lamed', val: 30, ord: 12 },
-      'מ': { name: 'Mem', val: 40, ord: 13 },
-      'ם': { name: 'Mem Sofit', val: 40, ord: 13 },
-      'נ': { name: 'Nun', val: 50, ord: 14 },
-      'ן': { name: 'Nun Sofit', val: 50, ord: 14 },
-      'ס': { name: 'Samekh', val: 60, ord: 15 },
-      'ע': { name: 'Ayin', val: 70, ord: 16 },
-      'פ': { name: 'Pe', val: 80, ord: 17 },
-      'ף': { name: 'Pe Sofit', val: 80, ord: 17 },
-      'צ': { name: 'Tsadi', val: 90, ord: 18 },
-      'ץ': { name: 'Tsadi Sofit', val: 90, ord: 18 },
-      'ק': { name: 'Qof', val: 100, ord: 19 },
-      'ר': { name: 'Resh', val: 200, ord: 20 },
-      'ש': { name: 'Shin', val: 300, ord: 21 },
+      'א': { name: 'Alef', val: 1, ord: 1 }, 'ב': { name: 'Bet', val: 2, ord: 2 },
+      'ג': { name: 'Gimel', val: 3, ord: 3 }, 'ד': { name: 'Dalet', val: 4, ord: 4 },
+      'ה': { name: 'He', val: 5, ord: 5 }, 'ו': { name: 'Vav', val: 6, ord: 6 },
+      'ז': { name: 'Zayin', val: 7, ord: 7 }, 'ח': { name: 'Chet', val: 8, ord: 8 },
+      'ט': { name: 'Tet', val: 9, ord: 9 }, 'י': { name: 'Yod', val: 10, ord: 10 },
+      'כ': { name: 'Kaf', val: 20, ord: 11 }, 'ך': { name: 'Kaf Sofit', val: 20, ord: 11 },
+      'ל': { name: 'Lamed', val: 30, ord: 12 }, 'מ': { name: 'Mem', val: 40, ord: 13 },
+      'ם': { name: 'Mem Sofit', val: 40, ord: 13 }, 'נ': { name: 'Nun', val: 50, ord: 14 },
+      'ן': { name: 'Nun Sofit', val: 50, ord: 14 }, 'ס': { name: 'Samekh', val: 60, ord: 15 },
+      'ע': { name: 'Ayin', val: 70, ord: 16 }, 'פ': { name: 'Pe', val: 80, ord: 17 },
+      'ף': { name: 'Pe Sofit', val: 80, ord: 17 }, 'צ': { name: 'Tsadi', val: 90, ord: 18 },
+      'ץ': { name: 'Tsadi Sofit', val: 90, ord: 18 }, 'ק': { name: 'Qof', val: 100, ord: 19 },
+      'ר': { name: 'Resh', val: 200, ord: 20 }, 'ש': { name: 'Shin', val: 300, ord: 21 },
       'ת': { name: 'Tav', val: 400, ord: 22 }
     };
+    const KEYBOARD_LETTERS = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','ך','ם','ן','ף','ץ'];
 
-    const KEYBOARD_LETTERS = [
-      'א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','ך','ם','ן','ף','ץ'
-    ];
+    let chats = loadJSON(STORE_CHATS, []);
+    let activeChatId = localStorage.getItem(STORE_ACTIVE) || null;
+    let memories = loadJSON(STORE_MEMORY, []);
+    let settings = loadJSON(STORE_SETTINGS, {
+      apiKey: '',
+      model: 'gemini-2.5-flash',
+      memoryEnabled: true,
+      theme: 'dark'
+    });
+    let pendingImage = null;
+    let isSpeaking = false;
+
+    const BASE_SYSTEM_PROMPT = `You are a warm, deeply knowledgeable scholar of Hebrew linguistics, Biblical & Modern Hebrew, Gematria (Mispar Hechrechi, Mispar Gadol, Mispar Katan, Mispar Siduri, Atbash, Albam, Kolel), Kabbalah/Pardes concepts, and Jewish textual traditions.
+When answering:
+- Present Hebrew words clearly with niqqud when helpful, plus transliteration and English meaning.
+- Show clean letter-by-letter breakdowns (tables or bullets) when calculating Gematria and verify arithmetic carefully.
+- If an image is uploaded, transcribe the Hebrew, translate it, and give Gematria/linguistic insights.
+- Be clear, respectful, and conversational like ChatGPT.`;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function saveChats() { localStorage.setItem(STORE_CHATS, JSON.stringify(chats)); }
+    function saveMemories() { localStorage.setItem(STORE_MEMORY, JSON.stringify(memories)); updateMemoryBadges(); }
+    function saveSettings() { localStorage.setItem(STORE_SETTINGS, JSON.stringify(settings)); }
 
     function reduceToSingleDigit(num) {
       let s = Math.abs(num);
-      while (s >= 10) {
-        s = String(s).split('').reduce((a, b) => a + parseInt(b, 10), 0);
-      }
+      while (s >= 10) s = String(s).split('').reduce((a, b) => a + parseInt(b, 10), 0);
       return s;
     }
-
     function calculateGematria(text) {
-      let hechrechi = 0;
-      let siduri = 0;
-      let katan = 0;
+      let hechrechi = 0, siduri = 0, katan = 0;
       const letters = [];
-
       for (const ch of text) {
         if (HEBREW_DATA[ch]) {
           const info = HEBREW_DATA[ch];
           const kVal = reduceToSingleDigit(info.val);
-          hechrechi += info.val;
-          siduri += info.ord;
-          katan += kVal;
+          hechrechi += info.val; siduri += info.ord; katan += kVal;
           letters.push({ char: ch, name: info.name, val: info.val, ord: info.ord, katan: kVal });
         }
       }
@@ -645,53 +606,31 @@
     }
 
     // =========================================================
-    // 2. DOM ELEMENTS & STATE
+    // 2. DOM REFERENCES
     // =========================================================
-    const chatMessages = document.getElementById('chatMessages');
-    const chatContainer = document.getElementById('chatContainer');
-    const welcomeState = document.getElementById('welcomeState');
-    const chatInput = document.getElementById('chatInput');
-    const sendBtn = document.getElementById('sendBtn');
-    const photoInput = document.getElementById('photoInput');
-    const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
-    const imagePreviewBar = document.getElementById('imagePreviewBar');
-    const imagePreviewThumb = document.getElementById('imagePreviewThumb');
-    const imagePreviewName = document.getElementById('imagePreviewName');
-    const removeImageBtn = document.getElementById('removeImageBtn');
-    const toggleHebrewKbBtn = document.getElementById('toggleHebrewKbBtn');
-    const quickHebrewStrip = document.getElementById('quickHebrewStrip');
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themeIconSun = document.getElementById('themeIconSun');
-    const themeIconMoon = document.getElementById('themeIconMoon');
-    const newChatBtn = document.getElementById('newChatBtn');
-    const toast = document.getElementById('toast');
+    const el = (id) => document.getElementById(id);
+    const chatMessages = el('chatMessages');
+    const chatContainer = el('chatContainer');
+    const chatInput = el('chatInput');
+    const sendBtn = el('sendBtn');
+    const activeChatTitle = el('activeChatTitle');
+    const toast = el('toast');
 
-    // Calculator Modal Elements
-    const calcModal = document.getElementById('calcModal');
-    const openCalcBtn = document.getElementById('openCalcBtn');
-    const closeCalcBtn = document.getElementById('closeCalcBtn');
-    const calcInput = document.getElementById('calcInput');
-    const calcClearBtn = document.getElementById('calcClearBtn');
-    const valHechrechi = document.getElementById('valHechrechi');
-    const valSiduri = document.getElementById('valSiduri');
-    const valKatan = document.getElementById('valKatan');
-    const calcBreakdown = document.getElementById('calcBreakdown');
-    const calcKeyboard = document.getElementById('calcKeyboard');
-    const sendCalcToChatBtn = document.getElementById('sendCalcToChatBtn');
+    const historySidebar = el('historySidebar');
+    const sidebarBackdrop = el('sidebarBackdrop');
+    const chatHistoryList = el('chatHistoryList');
 
-    let conversationHistory = [];
-    let pendingImage = null; // { base64, mimeType, dataUrl, name }
+    const memoryModal = el('memoryModal');
+    const memoryList = el('memoryList');
+    const newMemoryInput = el('newMemoryInput');
+    const memoryEnabledToggle = el('memoryEnabledToggle');
 
-    const SYSTEM_PROMPT = `You are a world-class, warm, and deeply knowledgeable scholar of Hebrew linguistics, Biblical & Modern Hebrew, Gematria (Mispar Hechrechi, Mispar Gadol, Mispar Katan, Mispar Siduri, Atbash, Albam, Kolel), Kabbalah/Pardes concepts, and Jewish textual traditions.
-When answering:
-- Present Hebrew words clearly with niqqud when helpful, plus transliteration and English meaning.
-- When calculating Gematria, show clean letter-by-letter breakdowns (tables or bullet points) and verify the arithmetic carefully.
-- Highlight meaningful traditional connections (Torah verses, Sages, classic Gematria correspondences) while distinguishing traditional midrashic/mystical insights from literal linguistics.
-- If an image is uploaded (Hebrew text, book page, sign, mezuzah, tombstone, etc.), carefully transcribe the Hebrew, translate it, and offer relevant linguistic or Gematria insights.
-- Keep your tone respectful, encouraging, clear, and easy to read for someone who loves learning.`;
+    const settingsModal = el('settingsModal');
+    const apiKeyInput = el('apiKeyInput');
+    const modelInput = el('modelInput');
 
     // =========================================================
-    // 3. UTILITIES: Toast, Copy, Markdown Formatter
+    // 3. UTILITIES: Toast, Copy, TTS, Markdown
     // =========================================================
     function showToast(msg) {
       toast.textContent = msg;
@@ -700,430 +639,616 @@ When answering:
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
-    function copyToClipboard(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied to clipboard');
-      } catch (e) {
-        showToast('Could not copy');
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); }
+      catch { showToast('Could not copy'); }
+      document.body.removeChild(ta);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Read aloud not supported here');
+        return;
       }
-      document.body.removeChild(textarea);
+      window.speechSynthesis.cancel();
+      if (isSpeaking) { isSpeaking = false; return; }
+      const clean = text.replace(/[#*`_|]/g, ' ').replace(/\s+/g, ' ').trim();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.rate = 0.96;
+      utter.onend = () => { isSpeaking = false; };
+      utter.onerror = () => { isSpeaking = false; };
+      isSpeaking = true;
+      window.speechSynthesis.speak(utter);
+      showToast('Reading aloud...');
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function renderSimpleMarkdown(md) {
+    function renderMarkdown(md) {
       let html = escapeHtml(md);
-
-      // Tables
       html = html.replace(/(\|.+\|\n\|[-:| ]+\|\n(?:\|.+\|\n?)+)/g, (table) => {
         const rows = table.trim().split('\n').filter(r => !/^\|[-:| ]+\|$/.test(r));
-        if (rows.length < 1) return table;
-        const headerCells = rows[0].split('|').slice(1, -1).map(c => `<th>${c.trim()}</th>`).join('');
-        const bodyRows = rows.slice(1).map(row => {
-          const cells = row.split('|').slice(1, -1).map(c => `<td>${c.trim()}</td>`).join('');
-          return `<tr>${cells}</tr>`;
-        }).join('');
-        return `<table><thead><tr>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table>`;
+        if (!rows.length) return table;
+        const head = rows[0].split('|').slice(1, -1).map(c => `<th>${c.trim()}</th>`).join('');
+        const body = rows.slice(1).map(r => `<tr>${r.split('|').slice(1, -1).map(c => `<td>${c.trim()}</td>`).join('')}</tr>`).join('');
+        return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
       });
-
-      // Headings
-      html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
-      html = html.replace(/^## (.+)$/gm, '<h3>$1</h3>');
-      html = html.replace(/^# (.+)$/gm, '<h3>$1</h3>');
-
-      // Bold & inline code
+      html = html.replace(/^#{1,3} (.+)$/gm, '<h3>$1</h3>');
       html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
       html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-
-      // Bullet lists
       html = html.replace(/(?:^[-*] .+(?:\n|$))+/gm, (list) => {
         const items = list.trim().split('\n').map(l => `<li>${l.replace(/^[-*] /, '')}</li>`).join('');
         return `<ul>${items}</ul>`;
       });
-
-      // Paragraphs
-      html = html.split(/\n{2,}/).map(block => {
-        if (block.startsWith('<h3') || block.startsWith('<ul') || block.startsWith('<table')) {
-          return block;
-        }
-        return `<p>${block.replace(/\n/g, '<br>')}</p>`;
-      }).join('');
-
-      return html;
+      return html.split(/\n{2,}/).map(b => (b.startsWith('<h3') || b.startsWith('<ul') || b.startsWith('<table')) ? b : `<p>${b.replace(/\n/g, '<br>')}</p>`).join('');
     }
 
     function scrollToBottom() {
-      requestAnimationFrame(() => {
-        chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
-      });
+      requestAnimationFrame(() => chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' }));
     }
 
     // =========================================================
-    // 4. MESSAGE RENDERING
+    // 4. CHAT MANAGEMENT (Create, Switch, Rename, Delete)
     // =========================================================
-    function appendUserMessage(text, imageObj = null) {
-      if (welcomeState) welcomeState.classList.add('hidden');
-
-      const wrapper = document.createElement('div');
-      wrapper.className = 'flex justify-end msg-animate';
-
-      const isShort = !imageObj && text.length > 0 && text.length < 48 && !text.includes('\n');
-      const bubble = document.createElement('div');
-      bubble.className = `user-pill-bubble ${isShort ? 'short-pill px-5 py-2.5' : 'px-4 py-3'} max-w-[85%] sm:max-w-[75%] text-sm sm:text-base leading-relaxed`;
-
-      if (imageObj) {
-        const img = document.createElement('img');
-        img.src = imageObj.dataUrl;
-        img.alt = 'Uploaded Hebrew image';
-        img.className = 'rounded-2xl max-h-60 w-auto object-cover mb-2 border border-white/25';
-        bubble.appendChild(img);
+    function getActiveChat() {
+      let chat = chats.find(c => c.id === activeChatId);
+      if (!chat) {
+        chat = createNewChat(false);
       }
-
-      if (text) {
-        const p = document.createElement('div');
-        p.setAttribute('dir', 'auto');
-        p.className = 'whitespace-pre-wrap break-words';
-        p.textContent = text;
-        bubble.appendChild(p);
-      }
-
-      wrapper.appendChild(bubble);
-      chatMessages.appendChild(wrapper);
-      scrollToBottom();
+      return chat;
     }
 
-    function appendTypingIndicator() {
-      const wrapper = document.createElement('div');
-      wrapper.id = 'typingIndicator';
-      wrapper.className = 'flex items-start gap-3 msg-animate';
-      wrapper.innerHTML = `
-        <div class="ai-avatar w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-          <svg viewBox="0 0 24 24" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="12,3 20,17 4,17" />
-            <polygon points="12,21 20,7 4,7" />
-          </svg>
+    function createNewChat(render = true) {
+      const chat = {
+        id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        title: 'New Chat',
+        updatedAt: Date.now(),
+        messages: [] // { role: 'user'|'model', text, imageDataUrl?, imageMimeType?, imageBase64? }
+      };
+      chats.unshift(chat);
+      activeChatId = chat.id;
+      localStorage.setItem(STORE_ACTIVE, activeChatId);
+      saveChats();
+      if (render) {
+        renderSidebar();
+        renderActiveChat();
+        closeSidebar();
+      }
+      return chat;
+    }
+
+    function switchChat(id) {
+      activeChatId = id;
+      localStorage.setItem(STORE_ACTIVE, id);
+      renderSidebar();
+      renderActiveChat();
+      closeSidebar();
+    }
+
+    function deleteChat(id, e) {
+      e.stopPropagation();
+      chats = chats.filter(c => c.id !== id);
+      if (activeChatId === id) {
+        activeChatId = chats[0]?.id || null;
+        if (!activeChatId) createNewChat(false);
+        else localStorage.setItem(STORE_ACTIVE, activeChatId);
+      }
+      saveChats();
+      renderSidebar();
+      renderActiveChat();
+      showToast('Chat deleted');
+    }
+
+    function renameChat(id, e) {
+      e.stopPropagation();
+      const chat = chats.find(c => c.id === id);
+      if (!chat) return;
+      const next = prompt('Rename chat:', chat.title);
+      if (next && next.trim()) {
+        chat.title = next.trim();
+        saveChats();
+        renderSidebar();
+        if (id === activeChatId) activeChatTitle.textContent = chat.title;
+      }
+    }
+
+    function renderSidebar() {
+      const todayStart = new Date().setHours(0, 0, 0, 0);
+      const todayChats = chats.filter(c => c.updatedAt >= todayStart);
+      const olderChats = chats.filter(c => c.updatedAt < todayStart);
+
+      const buildGroup = (label, list) => {
+        if (!list.length) return '';
+        const items = list.map(c => {
+          const active = c.id === activeChatId;
+          return `
+            <div onclick="switchChat('${c.id}')" class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl cursor-pointer transition ${active ? 'bg-white/20 border border-white/30' : 'hover:bg-white/10'}">
+              <div class="truncate text-xs sm:text-sm font-medium flex-1">${escapeHtml(c.title)}</div>
+              <div class="flex items-center gap-1 shrink-0 opacity-75">
+                <button onclick="renameChat('${c.id}', event)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center" title="Rename">
+                  <svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
+                <button onclick="deleteChat('${c.id}', event)" class="w-6 h-6 rounded-full hover:bg-rose-500/30 flex items-center justify-center text-rose-200" title="Delete">
+                  <svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6m5 0V4h4v2"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `<div><div class="text-[10px] uppercase tracking-wider opacity-55 px-2 mb-1.5 font-semibold">${label}</div><div class="space-y-1">${items}</div></div>`;
+      };
+
+      chatHistoryList.innerHTML = buildGroup('Today', todayChats) + buildGroup('Earlier', olderChats) ||
+        `<p class="text-xs opacity-50 text-center py-6">No saved chats yet.</p>`;
+    }
+
+    function openSidebar() {
+      renderSidebar();
+      historySidebar.classList.add('open');
+      sidebarBackdrop.classList.remove('hidden');
+    }
+    function closeSidebar() {
+      historySidebar.classList.remove('open');
+      sidebarBackdrop.classList.add('hidden');
+    }
+
+    // =========================================================
+    // 5. LONG-TERM MEMORY SYSTEM
+    // =========================================================
+    function updateMemoryBadges() {
+      const count = memories.filter(m => m.active !== false).length;
+      el('sidebarMemoryCount').textContent = count;
+      el('headerMemoryDot').classList.toggle('hidden', count === 0 || !settings.memoryEnabled);
+    }
+
+    function detectAutoMemory(text) {
+      const patterns = [
+        /(?:please\s+)?remember\s+(?:that\s+)?(.+)/i,
+        /(?:don't|do not)\s+forget\s+(?:that\s+)?(.+)/i
+      ];
+      for (const re of patterns) {
+        const match = text.match(re);
+        if (match && match[1]) {
+          const fact = match[1].trim().replace(/[.?!]+$/, '');
+          if (fact.length >= 4 && fact.length <= 220) {
+            memories.unshift({ id: 'mem_' + Date.now(), text: fact, active: true });
+            saveMemories();
+            showToast('Saved to Long-Term Memory');
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function renderMemoryList() {
+      memoryEnabledToggle.checked = settings.memoryEnabled;
+      if (!memories.length) {
+        memoryList.innerHTML = `<div class="text-center text-xs opacity-55 py-8">No memories saved yet.<br>Say "Remember that I prefer Mispar Katan" in chat or add one above.</div>`;
+        return;
+      }
+      memoryList.innerHTML = memories.map(m => `
+        <div class="liquid-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-1 min-w-0">
+            <input type="checkbox" ${m.active !== false ? 'checked' : ''} onchange="toggleMemoryItem('${m.id}')" class="accent-emerald-400 w-4 h-4 shrink-0 cursor-pointer" />
+            <span class="text-xs sm:text-sm break-words ${m.active === false ? 'opacity-45 line-through' : ''}">${escapeHtml(m.text)}</span>
+          </div>
+          <button onclick="deleteMemoryItem('${m.id}')" class="w-7 h-7 rounded-full hover:bg-rose-500/25 flex items-center justify-center text-rose-200 shrink-0 cursor-pointer" title="Delete">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
-        <div class="liquid-glass rounded-full px-4 py-3 flex items-center gap-1.5">
-          <span class="typing-dot"></span>
-          <span class="typing-dot"></span>
-          <span class="typing-dot"></span>
+      `).join('');
+    }
+
+    window.toggleMemoryItem = (id) => {
+      const m = memories.find(x => x.id === id);
+      if (m) { m.active = m.active === false; saveMemories(); renderMemoryList(); }
+    };
+    window.deleteMemoryItem = (id) => {
+      memories = memories.filter(x => x.id !== id);
+      saveMemories(); renderMemoryList();
+    };
+
+    // =========================================================
+    // 6. RENDERING ACTIVE CHAT
+    // =========================================================
+    function renderWelcomeHTML() {
+      return `
+        <div class="flex flex-col items-center text-center pt-6 sm:pt-12 pb-6 px-2 msg-animate">
+          <div class="ai-avatar w-16 h-16 rounded-full flex items-center justify-center mb-4">
+            <span class="hebrew-serif text-3xl font-bold text-white leading-none">ג</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-1.5">Shalom! Ask Gematria AI</h2>
+          <p class="hebrew-font text-lg text-emerald-300 mb-3" dir="rtl">שלום! שאל כל דבר על גימטריה ועברית</p>
+          <p class="text-sm max-w-lg leading-relaxed mb-7" style="color: var(--text-secondary);">
+            Now with saved <strong>Recent Chats</strong>, automatic <strong>Long-Term Memory</strong>, <strong>Read Aloud</strong> audio, photo analysis, and a live Hebrew Gematria calculator.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl">
+            <button onclick="sendQuickPrompt('Calculate the Gematria of שלום (Shalom) and explain its deeper meaning.')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
+              <span>🕊️</span><span>Gematria of <span class="hebrew-font font-semibold" dir="rtl">שלום</span> (Shalom)</span>
+            </button>
+            <button onclick="sendQuickPrompt('What does חי (Chai = 18) mean and what words share its Gematria?')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
+              <span>✨</span><span>Meaning of <span class="hebrew-font font-semibold" dir="rtl">חי</span> (Chai = 18)</span>
+            </button>
+            <button onclick="sendQuickPrompt('Remember that I prefer seeing Mispar Hechrechi, Siduri, and Katan together.')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
+              <span>🧠</span><span>Save a Gematria Memory</span>
+            </button>
+            <button onclick="sendQuickPrompt('Compare Mispar Hechrechi, Siduri, and Katan with examples.')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
+              <span>🔢</span><span>Compare Gematria Ciphers</span>
+            </button>
+          </div>
         </div>
       `;
-      chatMessages.appendChild(wrapper);
+    }
+
+    window.sendQuickPrompt = (text) => {
+      chatInput.value = text;
+      handleSend();
+    };
+
+    function renderActiveChat() {
+      const chat = getActiveChat();
+      activeChatTitle.textContent = chat.title === 'New Chat' ? 'Gematria & Hebrew AI' : chat.title;
+      chatMessages.innerHTML = '';
+
+      if (!chat.messages.length) {
+        chatMessages.innerHTML = renderWelcomeHTML();
+        return;
+      }
+
+      chat.messages.forEach((msg, idx) => {
+        if (msg.role === 'user') {
+          appendUserBubble(msg.text, msg.imageDataUrl);
+        } else {
+          const isLast = idx === chat.messages.length - 1;
+          appendAIBubble(msg.text, isLast);
+        }
+      });
       scrollToBottom();
     }
 
-    function removeTypingIndicator() {
-      const el = document.getElementById('typingIndicator');
-      if (el) el.remove();
+    function appendUserBubble(text, imageDataUrl) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex justify-end msg-animate';
+      const isShort = !imageDataUrl && text && text.length < 48 && !text.includes('\n');
+      const bubble = document.createElement('div');
+      bubble.className = `user-pill-bubble ${isShort ? 'short-pill px-5 py-2.5' : 'px-4 py-3'} max-w-[85%] sm:max-w-[75%] text-sm sm:text-base leading-relaxed`;
+      if (imageDataUrl) {
+        const img = document.createElement('img');
+        img.src = imageDataUrl; img.className = 'rounded-2xl max-h-56 w-auto object-cover mb-2 border border-white/25';
+        bubble.appendChild(img);
+      }
+      if (text) {
+        const div = document.createElement('div');
+        div.setAttribute('dir', 'auto'); div.className = 'whitespace-pre-wrap break-words';
+        div.textContent = text;
+        bubble.appendChild(div);
+      }
+      wrapper.appendChild(bubble);
+      chatMessages.appendChild(wrapper);
     }
 
-    function appendAIMessage(markdownText) {
+    function appendAIBubble(markdownText, showRegenerate = false) {
       const wrapper = document.createElement('div');
-      wrapper.className = 'flex items-start gap-3 msg-animate';
+      wrapper.className = 'flex items-start gap-2.5 msg-animate';
 
       const avatar = document.createElement('div');
       avatar.className = 'ai-avatar w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5';
-      avatar.innerHTML = `
-        <svg viewBox="0 0 24 24" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="12,3 20,17 4,17" />
-          <polygon points="12,21 20,7 4,7" />
-        </svg>
-      `;
+      avatar.innerHTML = `<span class="hebrew-serif text-sm font-bold text-white leading-none">ג</span>`;
 
-      const contentCol = document.createElement('div');
-      contentCol.className = 'flex-1 min-w-0';
+      const col = document.createElement('div');
+      col.className = 'flex-1 min-w-0';
 
       const card = document.createElement('div');
       card.className = 'liquid-glass rounded-[24px] px-4 py-3.5 ai-prose text-sm sm:text-base';
       card.setAttribute('dir', 'auto');
-      card.innerHTML = renderSimpleMarkdown(markdownText);
+      card.innerHTML = renderMarkdown(markdownText);
 
       const actions = document.createElement('div');
-      actions.className = 'flex items-center gap-2 mt-1.5 px-1';
-      const copyBtn = document.createElement('button');
-      copyBtn.className = 'text-[11px] opacity-60 hover:opacity-100 flex items-center gap-1 cursor-pointer transition-opacity';
-      copyBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="9" y="9" width="13" height="13" rx="2" />
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-        </svg>
-        <span>Copy</span>
-      `;
-      copyBtn.addEventListener('click', () => copyToClipboard(markdownText));
-      actions.appendChild(copyBtn);
+      actions.className = 'flex items-center gap-3 mt-1.5 px-1.5';
 
-      contentCol.appendChild(card);
-      contentCol.appendChild(actions);
-      wrapper.appendChild(avatar);
-      wrapper.appendChild(contentCol);
+      const copyBtn = document.createElement('button');
+      copyBtn.className = 'text-[11px] opacity-65 hover:opacity-100 flex items-center gap-1 cursor-pointer';
+      copyBtn.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>`;
+      copyBtn.onclick = () => copyText(markdownText);
+
+      const ttsBtn = document.createElement('button');
+      ttsBtn.className = 'text-[11px] opacity-65 hover:opacity-100 flex items-center gap-1 cursor-pointer';
+      ttsBtn.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Listen</span>`;
+      ttsBtn.onclick = () => speakText(markdownText);
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(ttsBtn);
+
+      if (showRegenerate) {
+        const regenBtn = document.createElement('button');
+        regenBtn.className = 'text-[11px] opacity-65 hover:opacity-100 flex items-center gap-1 cursor-pointer';
+        regenBtn.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Regenerate</span>`;
+        regenBtn.onclick = handleRegenerate;
+        actions.appendChild(regenBtn);
+      }
+
+      col.appendChild(card); col.appendChild(actions);
+      wrapper.appendChild(avatar); wrapper.appendChild(col);
       chatMessages.appendChild(wrapper);
-      scrollToBottom();
     }
 
+    function appendTyping() {
+      const div = document.createElement('div');
+      div.id = 'typingIndicator';
+      div.className = 'flex items-start gap-2.5 msg-animate';
+      div.innerHTML = `<div class="ai-avatar w-8 h-8 rounded-full flex items-center justify-center shrink-0"><span class="hebrew-serif text-sm font-bold text-white leading-none">ג</span></div><div class="liquid-glass rounded-full px-4 py-3 flex items-center gap-1.5"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+      chatMessages.appendChild(div);
+      scrollToBottom();
+    }
+    function removeTyping() { el('typingIndicator')?.remove(); }
+
     // =========================================================
-    // 5. LOCAL FALLBACK RESPONDER (If API unavailable)
+    // 7. GEMINI API + LONG-TERM MEMORY INJECTION + FALLBACK
     // =========================================================
-    function generateFallbackResponse(userText) {
+    function buildSystemPrompt() {
+      const activeMems = settings.memoryEnabled ? memories.filter(m => m.active !== false) : [];
+      if (!activeMems.length) return BASE_SYSTEM_PROMPT;
+      const memBlock = activeMems.map((m, i) => `${i + 1}. ${m.text}`).join('\n');
+      return `${BASE_SYSTEM_PROMPT}\n\nUSER'S SAVED LONG-TERM MEMORY (keep these preferences & facts in mind naturally):\n${memBlock}`;
+    }
+
+    function generateFallback(userText) {
       const hebrewMatch = userText.match(/[\u0590-\u05FF]+/g);
-      if (hebrewMatch && hebrewMatch.length > 0) {
+      if (hebrewMatch && hebrewMatch.length) {
         const phrase = hebrewMatch.join(' ');
         const g = calculateGematria(phrase);
         const rows = g.letters.map(l => `| ${l.char} (${l.name}) | ${l.val} | ${l.ord} | ${l.katan} |`).join('\n');
-        return `### Gematria Breakdown for **${phrase}**\n\n| Letter | Standard (Hechrechi) | Ordinal (Siduri) | Reduced (Katan) |\n|---|---|---|---|\n${rows}\n\n- **Total Standard (Mispar Hechrechi):** **${g.hechrechi}**\n- **Total Ordinal (Mispar Siduri):** **${g.siduri}**\n- **Total Reduced (Mispar Katan):** **${g.katan}**\n\n*(Calculated live by the built-in Gematria engine.)*`;
+        return `### Gematria Breakdown for **${phrase}**\n\n| Letter | Hechrechi | Siduri | Katan |\n|---|---|---|---|\n${rows}\n\n- **Standard (Hechrechi):** **${g.hechrechi}**\n- **Ordinal (Siduri):** **${g.siduri}**\n- **Reduced (Katan):** **${g.katan}**\n\n*(Add your Gemini API key in **Settings** for full deep AI commentary, Torah connections, and photo OCR.)*`;
       }
-
-      const lower = userText.toLowerCase();
-      if (lower.includes('chai') || lower.includes('18')) {
-        return `### **חי (Chai) = 18**\n\n- **ח (Chet)** = 8\n- **י (Yod)** = 10\n- **Total:** **18**\n\nIn Jewish tradition, **חי** means **"alive"** or **"living"**. Because 18 represents life, gifts and charity (*tzedakah*) are customarily given in multiples of 18 (18, 36, 54, etc.).`;
+      if (/remember|don't forget/i.test(userText)) {
+        return `Got it! I saved that to your **Long-Term Memory** on this device so I'll remember it in future chats too. Tap the lightbulb icon anytime to view or edit your saved memories.`;
       }
-      if (lower.includes('hechrechi') || lower.includes('katan')) {
-        return `### Key Gematria Methods\n\n- **Mispar Hechrechi (Standard):** Alef–Tet (1–9), Yod–Tsadi (10–90), Qof–Tav (100–400). Example: **שלום** = 300+30+6+40 = **376**.\n- **Mispar Siduri (Ordinal):** Letters numbered sequentially 1 through 22. Example: **שלום** = 21+12+6+13 = **52**.\n- **Mispar Katan (Reduced):** Drops zeros so every letter is 1–9. Example: **שלום** = 3+3+6+4 = **16**.`;
-      }
-
-      return `Shalom! I'm your **Gematria & Hebrew AI** scholar.\n\nTry typing any Hebrew word (like **שלום**, **אמת**, or **אהבה**), or open the **Calculator** pill at the top to explore letter-by-letter breakdowns in **Mispar Hechrechi**, **Siduri**, and **Katan**.`;
+      return `Shalom! Type any Hebrew word (like **שלום**, **חי**, or **אמת**) for an instant Gematria breakdown, or add your **Gemini API key** in **Settings** to unlock full ChatGPT-level conversations and photo reading.`;
     }
 
-    // =========================================================
-    // 6. GEMINI API CALL WITH EXPONENTIAL BACKOFF
-    // =========================================================
-    async function callGeminiAPI(promptText, imageObj) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    async function requestAI(chat) {
+      const apiKey = (settings.apiKey || '').trim();
+      const model = (settings.model || 'gemini-2.5-flash').trim();
+      const lastUserText = [...chat.messages].reverse().find(m => m.role === 'user')?.text || '';
 
-      const userParts = [];
-      if (promptText) userParts.push({ text: promptText });
-      if (imageObj) {
-        userParts.push({
-          inlineData: {
-            mimeType: imageObj.mimeType,
-            data: imageObj.base64
-          }
-        });
-      }
+      if (!apiKey) return generateFallback(lastUserText);
 
-      conversationHistory.push({ role: 'user', parts: userParts });
+      const contents = chat.messages.map(m => {
+        const parts = [];
+        if (m.text) parts.push({ text: m.text });
+        if (m.imageBase64) parts.push({ inlineData: { mimeType: m.imageMimeType || 'image/jpeg', data: m.imageBase64 } });
+        return { role: m.role === 'user' ? 'user' : 'model', parts };
+      });
 
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const payload = {
-        contents: conversationHistory,
-        systemInstruction: {
-          parts: [{ text: SYSTEM_PROMPT }]
-        }
+        contents,
+        systemInstruction: { parts: [{ text: buildSystemPrompt() }] }
       };
 
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
+      const delays = [1000, 2000];
+      for (let i = 0; i <= delays.length; i++) {
         try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const result = await response.json();
-          const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!reply) throw new Error('Empty response');
-
-          conversationHistory.push({ role: 'model', parts: [{ text: reply }] });
-          return reply;
-        } catch (err) {
-          if (attempt < delays.length) {
-            await new Promise(r => setTimeout(r, delays[attempt]));
-          } else {
-            return generateFallbackResponse(promptText);
-          }
+          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty reply');
+          return text;
+        } catch {
+          if (i < delays.length) await new Promise(r => setTimeout(r, delays[i]));
+          else return generateFallback(lastUserText);
         }
       }
     }
 
-    // =========================================================
-    // 7. SEND MESSAGE HANDLER
-    // =========================================================
     async function handleSend() {
       const text = chatInput.value.trim();
-      const imageObj = pendingImage;
-      if (!text && !imageObj) return;
+      const img = pendingImage;
+      if (!text && !img) return;
 
-      appendUserMessage(text, imageObj);
-      chatInput.value = '';
-      chatInput.style.height = 'auto';
+      const chat = getActiveChat();
+      if (!chat.messages.length) {
+        chat.title = (text || 'Photo Analysis').slice(0, 34);
+        activeChatTitle.textContent = chat.title;
+      }
+
+      if (text) detectAutoMemory(text);
+
+      chat.messages.push({
+        role: 'user',
+        text: text || 'Please read, translate, and analyze the Hebrew text in this photo.',
+        imageDataUrl: img?.dataUrl || null,
+        imageMimeType: img?.mimeType || null,
+        imageBase64: img?.base64 || null
+      });
+      chat.updatedAt = Date.now();
+      saveChats();
+
+      chatInput.value = ''; chatInput.style.height = 'auto';
       clearPendingImage();
       sendBtn.disabled = true;
 
-      appendTypingIndicator();
-      const reply = await callGeminiAPI(text || 'Please read, translate, and analyze the Hebrew text in this photo.', imageObj);
-      removeTypingIndicator();
-      appendAIMessage(reply);
+      renderActiveChat();
+      appendTyping();
+      const reply = await requestAI(chat);
+      removeTyping();
+
+      chat.messages.push({ role: 'model', text: reply });
+      chat.updatedAt = Date.now();
+      saveChats();
+      renderSidebar();
+      renderActiveChat();
       sendBtn.disabled = false;
     }
 
-    sendBtn.addEventListener('click', handleSend);
-    chatInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        handleSend();
-      }
-    });
-
-    chatInput.addEventListener('input', () => {
-      chatInput.style.height = 'auto';
-      chatInput.style.height = Math.min(chatInput.scrollHeight, 128) + 'px';
-    });
-
-    // Quick-start pills
-    document.querySelectorAll('.quick-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        chatInput.value = btn.getAttribute('data-prompt');
-        handleSend();
-      });
-    });
+    async function handleRegenerate() {
+      const chat = getActiveChat();
+      if (chat.messages.length < 2) return;
+      if (chat.messages[chat.messages.length - 1].role === 'model') chat.messages.pop();
+      saveChats();
+      renderActiveChat();
+      appendTyping();
+      sendBtn.disabled = true;
+      const reply = await requestAI(chat);
+      removeTyping();
+      chat.messages.push({ role: 'model', text: reply });
+      chat.updatedAt = Date.now();
+      saveChats();
+      renderActiveChat();
+      sendBtn.disabled = false;
+    }
 
     // =========================================================
-    // 8. PHOTO UPLOAD & PREVIEW
+    // 8. PHOTO, KEYBOARDS, CALCULATOR & MODALS WIRING
     // =========================================================
     function clearPendingImage() {
       pendingImage = null;
-      photoInput.value = '';
-      imagePreviewBar.classList.add('hidden');
-      imagePreviewThumb.src = '';
+      el('photoInput').value = '';
+      el('imagePreviewBar').classList.add('hidden');
     }
-
-    uploadPhotoBtn.addEventListener('click', () => photoInput.click());
-    removeImageBtn.addEventListener('click', clearPendingImage);
-
-    photoInput.addEventListener('change', (e) => {
+    el('uploadPhotoBtn').onclick = () => el('photoInput').click();
+    el('removeImageBtn').onclick = clearPendingImage;
+    el('photoInput').onchange = (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         const dataUrl = reader.result;
-        const base64 = dataUrl.split(',')[1];
-        pendingImage = {
-          base64,
-          mimeType: file.type || 'image/jpeg',
-          dataUrl,
-          name: file.name
-        };
-        imagePreviewThumb.src = dataUrl;
-        imagePreviewName.textContent = file.name;
-        imagePreviewBar.classList.remove('hidden');
+        pendingImage = { base64: dataUrl.split(',')[1], mimeType: file.type || 'image/jpeg', dataUrl, name: file.name };
+        el('imagePreviewThumb').src = dataUrl;
+        el('imagePreviewName').textContent = file.name;
+        el('imagePreviewBar').classList.remove('hidden');
       };
       reader.readAsDataURL(file);
-    });
+    };
 
-    // =========================================================
-    // 9. HEBREW KEYBOARDS & LIVE CALCULATOR
-    // =========================================================
     function buildKeyboards() {
-      KEYBOARD_LETTERS.forEach(letter => {
-        // Inline quick strip
-        const stripKey = document.createElement('button');
-        stripKey.className = 'hebrew-font w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 text-base font-medium cursor-pointer transition';
-        stripKey.textContent = letter;
-        stripKey.addEventListener('click', () => {
-          chatInput.value += letter;
-          chatInput.focus();
-        });
-        quickHebrewStrip.appendChild(stripKey);
+      KEYBOARD_LETTERS.forEach(l => {
+        const s = document.createElement('button');
+        s.className = 'hebrew-font w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 text-base font-medium cursor-pointer';
+        s.textContent = l;
+        s.onclick = () => { chatInput.value += l; chatInput.focus(); };
+        el('quickHebrewStrip').appendChild(s);
 
-        // Calculator modal keyboard
-        const calcKey = document.createElement('button');
-        calcKey.className = 'liquid-glass-pill hebrew-font w-9 h-9 text-base font-semibold cursor-pointer flex items-center justify-center';
-        calcKey.textContent = letter;
-        calcKey.addEventListener('click', () => {
-          calcInput.value += letter;
-          updateCalculator();
-          calcInput.focus();
-        });
-        calcKeyboard.appendChild(calcKey);
+        const c = document.createElement('button');
+        c.className = 'liquid-glass-pill hebrew-font w-9 h-9 text-base font-semibold cursor-pointer flex items-center justify-center';
+        c.textContent = l;
+        c.onclick = () => { el('calcInput').value += l; updateCalc(); el('calcInput').focus(); };
+        el('calcKeyboard').appendChild(c);
       });
     }
 
-    function updateCalculator() {
-      const text = calcInput.value;
-      const g = calculateGematria(text);
-      valHechrechi.textContent = g.hechrechi;
-      valSiduri.textContent = g.siduri;
-      valKatan.textContent = g.katan;
-
-      if (g.letters.length === 0) {
-        calcBreakdown.innerHTML = `<span class="text-xs opacity-50" dir="ltr">Enter Hebrew letters to see each letter's value...</span>`;
-        return;
-      }
-
-      calcBreakdown.innerHTML = g.letters.map(l => `
-        <div class="liquid-glass-pill px-3 py-1.5 flex flex-col items-center leading-tight min-w-[46px]">
-          <span class="hebrew-font text-lg font-bold">${l.char}</span>
-          <span class="text-[10px] text-emerald-300 font-semibold">${l.val}</span>
-        </div>
-      `).join('');
+    function updateCalc() {
+      const g = calculateGematria(el('calcInput').value);
+      el('valHechrechi').textContent = g.hechrechi;
+      el('valSiduri').textContent = g.siduri;
+      el('valKatan').textContent = g.katan;
+      el('calcBreakdown').innerHTML = g.letters.length
+        ? g.letters.map(l => `<div class="liquid-glass-pill px-3 py-1.5 flex flex-col items-center leading-tight min-w-[46px]"><span class="hebrew-font text-lg font-bold">${l.char}</span><span class="text-[10px] text-emerald-300 font-semibold">${l.val}</span></div>`).join('')
+        : `<span class="text-xs opacity-50" dir="ltr">Enter Hebrew letters to see values...</span>`;
     }
 
-    toggleHebrewKbBtn.addEventListener('click', () => {
-      quickHebrewStrip.classList.toggle('hidden');
-    });
+    // Event bindings
+    sendBtn.onclick = handleSend;
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } });
+    chatInput.addEventListener('input', () => { chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight, 128) + 'px'; });
+    el('toggleHebrewKbBtn').onclick = () => el('quickHebrewStrip').classList.toggle('hidden');
 
-    openCalcBtn.addEventListener('click', () => {
-      calcModal.classList.remove('hidden');
-      calcInput.focus();
-    });
-    closeCalcBtn.addEventListener('click', () => calcModal.classList.add('hidden'));
-    calcModal.addEventListener('click', (e) => {
-      if (e.target === calcModal) calcModal.classList.add('hidden');
-    });
-    calcInput.addEventListener('input', updateCalculator);
-    calcClearBtn.addEventListener('click', () => {
-      calcInput.value = '';
-      updateCalculator();
-      calcInput.focus();
-    });
+    el('openSidebarBtn').onclick = openSidebar;
+    el('closeSidebarBtn').onclick = closeSidebar;
+    sidebarBackdrop.onclick = closeSidebar;
+    el('sidebarNewChatBtn').onclick = () => createNewChat(true);
 
-    sendCalcToChatBtn.addEventListener('click', () => {
-      const word = calcInput.value.trim();
-      if (!word) {
-        showToast('Enter a Hebrew word first');
-        return;
-      }
+    // Memory Modal
+    const openMemory = () => { closeSidebar(); renderMemoryList(); memoryModal.classList.remove('hidden'); };
+    el('openMemoryBtn').onclick = openMemory;
+    el('openMemoryFromSidebar').onclick = openMemory;
+    el('closeMemoryBtn').onclick = () => memoryModal.classList.add('hidden');
+    memoryModal.onclick = (e) => { if (e.target === memoryModal) memoryModal.classList.add('hidden'); };
+    el('addMemoryBtn').onclick = () => {
+      const val = newMemoryInput.value.trim();
+      if (!val) return;
+      memories.unshift({ id: 'mem_' + Date.now(), text: val, active: true });
+      newMemoryInput.value = '';
+      saveMemories(); renderMemoryList();
+      showToast('Memory saved');
+    };
+    memoryEnabledToggle.onchange = () => { settings.memoryEnabled = memoryEnabledToggle.checked; saveSettings(); updateMemoryBadges(); };
+    el('clearMemoryBtn').onclick = () => { memories = []; saveMemories(); renderMemoryList(); showToast('Memory cleared'); };
+
+    // Settings Modal
+    const openSettings = () => {
+      closeSidebar();
+      apiKeyInput.value = settings.apiKey || '';
+      modelInput.value = settings.model || 'gemini-2.5-flash';
+      settingsModal.classList.remove('hidden');
+    };
+    el('openSettingsBtn').onclick = openSettings;
+    el('openSettingsFromSidebar').onclick = openSettings;
+    el('closeSettingsBtn').onclick = () => settingsModal.classList.add('hidden');
+    settingsModal.onclick = (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); };
+    el('saveSettingsBtn').onclick = () => {
+      settings.apiKey = apiKeyInput.value.trim();
+      settings.model = modelInput.value.trim() || 'gemini-2.5-flash';
+      saveSettings();
+      settingsModal.classList.add('hidden');
+      showToast('Settings saved');
+    };
+    el('exportDataBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify({ chats, memories }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'gematria_ai_backup.json'; a.click();
+      showToast('Backup exported');
+    };
+    el('wipeAllDataBtn').onclick = () => {
+      localStorage.removeItem(STORE_CHATS); localStorage.removeItem(STORE_ACTIVE); localStorage.removeItem(STORE_MEMORY);
+      chats = []; memories = []; activeChatId = null;
+      createNewChat(true); updateMemoryBadges(); settingsModal.classList.add('hidden');
+      showToast('App reset');
+    };
+
+    // Calc Modal
+    el('openCalcBtn').onclick = () => { el('calcModal').classList.remove('hidden'); el('calcInput').focus(); };
+    el('closeCalcBtn').onclick = () => el('calcModal').classList.add('hidden');
+    el('calcModal').onclick = (e) => { if (e.target === el('calcModal')) el('calcModal').classList.add('hidden'); };
+    el('calcInput').oninput = updateCalc;
+    el('calcClearBtn').onclick = () => { el('calcInput').value = ''; updateCalc(); };
+    el('sendCalcToChatBtn').onclick = () => {
+      const word = el('calcInput').value.trim();
+      if (!word) return showToast('Enter a Hebrew word first');
       const g = calculateGematria(word);
-      calcModal.classList.add('hidden');
-      chatInput.value = `Explain the Gematria and deeper meaning of ${word} (Standard: ${g.hechrechi}, Ordinal: ${g.siduri}, Reduced: ${g.katan}). What other notable Hebrew words or Torah phrases share this value?`;
+      el('calcModal').classList.add('hidden');
+      chatInput.value = `Explain the Gematria and deeper meaning of ${word} (Standard: ${g.hechrechi}, Ordinal: ${g.siduri}, Reduced: ${g.katan}).`;
       handleSend();
-    });
+    };
 
-    // =========================================================
-    // 10. THEME TOGGLE & NEW CHAT
-    // =========================================================
-    themeToggleBtn.addEventListener('click', () => {
-      const isLight = document.body.classList.toggle('light-glass');
-      themeIconSun.classList.toggle('hidden', isLight);
-      themeIconMoon.classList.toggle('hidden', !isLight);
-    });
+    // Theme
+    function applyTheme() {
+      const isLight = settings.theme === 'light';
+      document.body.classList.toggle('light-glass', isLight);
+      el('themeIconSun').classList.toggle('hidden', isLight);
+      el('themeIconMoon').classList.toggle('hidden', !isLight);
+    }
+    el('themeToggleBtn').onclick = () => {
+      settings.theme = settings.theme === 'light' ? 'dark' : 'light';
+      saveSettings(); applyTheme();
+    };
 
-    newChatBtn.addEventListener('click', () => {
-      conversationHistory = [];
-      chatMessages.innerHTML = '';
-      chatMessages.appendChild(welcomeState);
-      welcomeState.classList.remove('hidden');
-      clearPendingImage();
-      showToast('Started a new conversation');
-    });
-
-    // Initialize
+    // Boot
+    applyTheme();
     buildKeyboards();
-    updateCalculator();
+    updateCalc();
+    updateMemoryBadges();
+    getActiveChat();
+    renderSidebar();
+    renderActiveChat();
   </script>
 </body>
 </html>
