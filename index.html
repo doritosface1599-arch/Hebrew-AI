@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Gematria & Hebrew AI • גימטריה ועברית</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Frank Ruhl Libre / Heebo for crisp Hebrew -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,35 +14,30 @@
 
   <style>
     :root {
-      --bg-deep: #041226;
-      --sapphire: #0B2D5C;
-      --azure: #1E6BE6;
-      --sky-glow: #5BA4F5;
-      --emerald-deep: #0D6E5E;
-      --teal: #16A085;
-      --mint-glow: #3ED6A8;
-      --glass-surface: rgba(255, 255, 255, 0.08);
-      --glass-surface-strong: rgba(255, 255, 255, 0.14);
-      --glass-border: rgba(255, 255, 255, 0.22);
-      --glass-specular: rgba(255, 255, 255, 0.45);
-      --text-primary: #F8FAFC;
-      --text-secondary: rgba(241, 245, 249, 0.72);
+      --bg-deep: #04101f;
+      --accent-1: #1e6be6;
+      --accent-2: #16a085;
+      --accent-glow: #3ed6a8;
+      --glass-bg: rgba(16, 24, 38, 0.72);
+      --glass-card: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: rgba(241, 245, 249, 0.68);
     }
 
-    body.light-glass {
-      --bg-deep: #E8F2FC;
-      --glass-surface: rgba(255, 255, 255, 0.58);
-      --glass-surface-strong: rgba(255, 255, 255, 0.78);
+    body[data-accent="emerald"] { --accent-1: #0d6e5e; --accent-2: #3ed6a8; --accent-glow: #6ee7b7; }
+    body[data-accent="orange"]  { --accent-1: #c2410c; --accent-2: #fb923c; --accent-glow: #fdba74; }
+
+    body.light-mode {
+      --bg-deep: #eaf3fc;
+      --glass-bg: rgba(255, 255, 255, 0.82);
+      --glass-card: rgba(11, 45, 92, 0.05);
       --glass-border: rgba(11, 45, 92, 0.14);
-      --glass-specular: rgba(255, 255, 255, 0.92);
-      --text-primary: #0B2D5C;
-      --text-secondary: rgba(11, 45, 92, 0.68);
+      --text-main: #0b2d5c;
+      --text-muted: rgba(11, 45, 92, 0.65);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -52,1203 +45,994 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Heebo", sans-serif;
-      color: var(--text-primary);
       background: var(--bg-deep);
-      transition: background 0.5s ease, color 0.4s ease;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Heebo", sans-serif;
     }
 
     .hebrew-font { font-family: "Heebo", "Frank Ruhl Libre", sans-serif; }
     .hebrew-serif { font-family: "Frank Ruhl Libre", "Heebo", serif; }
 
-    /* Ambient iOS 26 Liquid Mesh Background */
+    /* Sapphire + Emerald Liquid Glass Ambient Mesh */
     .liquid-mesh {
       position: fixed;
       inset: 0;
       z-index: 0;
-      overflow: hidden;
       pointer-events: none;
       background:
-        radial-gradient(circle at 12% 18%, rgba(30, 107, 230, 0.42) 0%, transparent 48%),
-        radial-gradient(circle at 86% 14%, rgba(22, 160, 133, 0.36) 0%, transparent 46%),
-        radial-gradient(circle at 74% 82%, rgba(62, 214, 168, 0.28) 0%, transparent 50%),
-        radial-gradient(circle at 22% 88%, rgba(11, 45, 92, 0.65) 0%, transparent 55%),
-        linear-gradient(145deg, #041226 0%, #071F3E 45%, #06282B 100%);
+        radial-gradient(circle at 12% 14%, color-mix(in srgb, var(--accent-1) 46%, transparent) 0%, transparent 48%),
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent-2) 38%, transparent) 0%, transparent 46%),
+        radial-gradient(circle at 60% 88%, color-mix(in srgb, var(--accent-glow) 22%, transparent) 0%, transparent 52%),
+        linear-gradient(160deg, #030a14 0%, #061528 52%, #051f23 100%);
     }
 
-    body.light-glass .liquid-mesh {
+    body.light-mode .liquid-mesh {
       background:
-        radial-gradient(circle at 15% 20%, rgba(91, 164, 245, 0.42) 0%, transparent 50%),
-        radial-gradient(circle at 85% 15%, rgba(62, 214, 168, 0.35) 0%, transparent 48%),
-        radial-gradient(circle at 70% 85%, rgba(30, 107, 230, 0.22) 0%, transparent 52%),
-        radial-gradient(circle at 20% 80%, rgba(22, 160, 133, 0.22) 0%, transparent 50%),
-        linear-gradient(145deg, #EBF4FF 0%, #E6F7F4 55%, #DCEBFA 100%);
+        radial-gradient(circle at 15% 15%, rgba(30, 107, 230, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(22, 160, 133, 0.24) 0%, transparent 50%),
+        linear-gradient(160deg, #edf5ff 0%, #e7f6f2 100%);
     }
 
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(72px);
-      opacity: 0.48;
-      animation: floatOrb 18s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 42vw; height: 42vw; max-width: 520px; max-height: 520px; background: radial-gradient(circle, #1E6BE6, #0B2D5C); top: -10%; left: -8%; }
-    .orb-2 { width: 38vw; height: 38vw; max-width: 480px; max-height: 480px; background: radial-gradient(circle, #3ED6A8, #0D6E5E); bottom: -8%; right: -6%; animation-delay: -6s; }
-    .orb-3 { width: 30vw; height: 30vw; max-width: 380px; max-height: 380px; background: radial-gradient(circle, #5BA4F5, #16A085); top: 42%; left: 38%; opacity: 0.25; animation-delay: -11s; }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(35px, -28px) scale(1.08); }
-      100% { transform: translate(-24px, 32px) scale(0.95); }
-    }
-
-    /* Authentic iOS 26 Liquid Glass Material */
-    .liquid-glass {
-      background: var(--glass-surface);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
       border: 1px solid var(--glass-border);
-      border-top: 1px solid var(--glass-specular);
-      box-shadow: 0 12px 36px rgba(0, 10, 28, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     }
 
-    .liquid-glass-pill {
-      background: var(--glass-surface-strong);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
+    .glass-row {
+      background: var(--glass-card);
       border: 1px solid var(--glass-border);
-      border-top: 1px solid var(--glass-specular);
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--glass-border);
       border-radius: 9999px;
-      box-shadow: 0 8px 24px rgba(0, 10, 28, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
-    .liquid-glass-pill:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
-    body.light-glass .liquid-glass-pill:hover { background: rgba(255, 255, 255, 0.92); }
-    .liquid-glass-pill:active { transform: scale(0.96); }
+    .pill-btn:active { transform: scale(0.95); }
 
-    /* User Message Pill Bubble */
-    .user-pill-bubble {
-      background: linear-gradient(135deg, rgba(30, 107, 230, 0.88) 0%, rgba(13, 110, 94, 0.86) 100%);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-top: 1px solid rgba(255, 255, 255, 0.62);
-      box-shadow: 0 8px 24px rgba(11, 45, 92, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-      color: #FFFFFF;
+    .accent-grad {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-2) 32%, transparent);
+    }
+
+    .user-bubble {
+      background: linear-gradient(135deg, rgba(30, 107, 230, 0.88), rgba(22, 160, 133, 0.86));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 24px;
     }
-    .user-pill-bubble.short-pill { border-radius: 9999px; }
 
-    .ai-avatar {
-      background: linear-gradient(135deg, #1E6BE6 0%, #16A085 60%, #3ED6A8 100%);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow: 0 0 18px rgba(62, 214, 168, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    .drawer {
+      transform: translateX(-104%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .drawer.open { transform: translateX(0); }
 
-    .send-btn {
-      background: linear-gradient(135deg, #1E6BE6 0%, #16A085 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 6px 20px rgba(22, 160, 133, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .send-btn:hover:not(:disabled) { transform: scale(1.06); }
-    .send-btn:active:not(:disabled) { transform: scale(0.94); }
-    .send-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .scroll-thin::-webkit-scrollbar { width: 5px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 9999px; }
 
-    .chat-scroll::-webkit-scrollbar { width: 5px; }
-    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
-    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 9999px; }
+    .safe-top { padding-top: max(0.65rem, env(safe-area-inset-top)); }
+    .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 
-    @keyframes msgIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .msg-animate { animation: msgIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    @keyframes liquidPulse {
-      0%, 80%, 100% { transform: scale(0.75); opacity: 0.45; }
-      40% { transform: scale(1.2); opacity: 1; }
-    }
-    .typing-dot {
-      width: 8px; height: 8px; border-radius: 9999px;
-      background: linear-gradient(135deg, #5BA4F5, #3ED6A8);
-      animation: liquidPulse 1.3s infinite ease-in-out;
-    }
-    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
-    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(18px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-spring { animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-    /* Sidebar Slide */
-    .sidebar-drawer {
-      transform: translateX(-105%);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .sidebar-drawer.open { transform: translateX(0); }
-
-    /* Safe Area Insets for iOS */
-    .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
-    .safe-bottom { padding-bottom: max(0.85rem, env(safe-area-inset-bottom)); }
-
-    /* AI Markdown */
-    .ai-prose p { margin-bottom: 0.65rem; line-height: 1.62; }
-    .ai-prose p:last-child { margin-bottom: 0; }
-    .ai-prose strong { color: #93C5FD; font-weight: 600; }
-    body.light-glass .ai-prose strong { color: #0B2D5C; }
-    .ai-prose ul, .ai-prose ol { margin: 0.5rem 0 0.75rem 1.25rem; list-style: disc; }
-    .ai-prose li { margin-bottom: 0.35rem; line-height: 1.55; }
-    .ai-prose h3 { font-weight: 600; margin-top: 0.85rem; margin-bottom: 0.4rem; color: #6EE7B7; }
-    body.light-glass .ai-prose h3 { color: #0D6E5E; }
-    .ai-prose code { background: rgba(255, 255, 255, 0.12); padding: 0.12rem 0.4rem; border-radius: 8px; font-size: 0.9em; }
-    .ai-prose table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.75rem 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--glass-border); background: rgba(0, 0, 0, 0.14); font-size: 0.875rem; }
-    .ai-prose th, .ai-prose td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--glass-border); text-align: left; }
-    .ai-prose th { background: rgba(30, 107, 230, 0.22); font-weight: 600; }
-    .ai-prose tr:last-child td { border-bottom: none; }
+    .prose-ai p { margin-bottom: 0.6rem; line-height: 1.6; }
+    .prose-ai p:last-child { margin-bottom: 0; }
+    .prose-ai strong { color: #7dd3fc; }
+    body.light-mode .prose-ai strong { color: #0b2d5c; }
+    .prose-ai ul { margin: 0.4rem 0 0.6rem 1.2rem; list-style: disc; }
+    .prose-ai li { margin-bottom: 0.3rem; }
+    .prose-ai table { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.85rem; }
+    .prose-ai th, .prose-ai td { border: 1px solid var(--glass-border); padding: 0.4rem 0.6rem; text-align: left; }
+    .prose-ai th { background: rgba(30, 107, 230, 0.22); }
   </style>
 </head>
-<body>
-  <!-- Ambient Background -->
-  <div class="liquid-mesh">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+<body data-accent="sapphire">
+  <div class="liquid-mesh"></div>
+
+  <!-- =======================================================
+       1. SIGN UP / LOGIN GATE (Per-User Private Storage)
+       ======================================================= -->
+  <div id="authGate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xl">
+    <div class="glass w-full max-w-sm rounded-[32px] p-6 shadow-2xl">
+      <div class="flex flex-col items-center text-center mb-5">
+        <div class="accent-grad w-14 h-14 rounded-full flex items-center justify-center mb-3">
+          <span class="hebrew-serif text-2xl font-bold text-white">ג</span>
+        </div>
+        <h2 class="text-xl font-semibold">Gematria & Hebrew AI</h2>
+        <p class="text-xs mt-1" style="color: var(--text-muted);">Sign in or create an account so your chats, memories, and API key stay private.</p>
+      </div>
+
+      <div class="flex gap-1 p-1 rounded-full glass-row mb-4">
+        <button id="authTabLogin" class="flex-1 py-1.5 rounded-full text-xs font-semibold bg-white/15 cursor-pointer">Log in</button>
+        <button id="authTabSignup" class="flex-1 py-1.5 rounded-full text-xs font-semibold opacity-70 cursor-pointer">Sign up</button>
+      </div>
+
+      <div class="space-y-3">
+        <input id="authNickname" type="text" placeholder="Nickname or username (e.g. Samuel)" class="w-full glass-row rounded-2xl px-4 py-2.5 text-sm outline-none" />
+        <input id="authPin" type="password" placeholder="4+ digit PIN or password" class="w-full glass-row rounded-2xl px-4 py-2.5 text-sm outline-none" />
+        <p id="authError" class="text-xs text-rose-400 hidden"></p>
+        <button id="authSubmitBtn" class="accent-grad w-full py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer">Continue</button>
+        <button id="authGuestBtn" class="w-full py-2 rounded-full text-xs opacity-75 hover:opacity-100 cursor-pointer">Continue as Guest</button>
+      </div>
+
+      <div id="savedAccountsWrap" class="mt-4 pt-3 border-t border-white/10 hidden">
+        <p class="text-[11px] opacity-60 mb-2">Saved accounts on this device:</p>
+        <div id="savedAccountsList" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
   </div>
 
-  <!-- Sidebar Backdrop Overlay -->
-  <div id="sidebarBackdrop" class="hidden fixed inset-0 z-30 bg-black/45 backdrop-blur-sm transition-opacity"></div>
+  <!-- =======================================================
+       2. SLIDE-OUT SIDEBAR DRAWER (Matches Reference)
+       ======================================================= -->
+  <div id="drawerBackdrop" class="hidden fixed inset-0 z-30 bg-black/55 backdrop-blur-sm"></div>
+  <aside id="sidebarDrawer" class="drawer fixed top-0 left-0 bottom-0 z-40 w-[84vw] max-w-[320px] glass safe-top safe-bottom flex flex-col px-3 border-r border-white/15">
+    <!-- Top Search + Brand -->
+    <div class="flex items-center justify-between gap-2 mb-3 px-1">
+      <span class="text-lg font-semibold tracking-tight">Gematria AI</span>
+      <button id="drawerSearchToggle" class="pill-btn w-9 h-9 flex items-center justify-center cursor-pointer" title="Search chats">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+    </div>
 
-  <!-- Slide-over Chat History Sidebar -->
-  <aside id="historySidebar" class="sidebar-drawer fixed top-0 left-0 bottom-0 z-40 w-[82vw] max-w-[310px] liquid-glass safe-top safe-bottom flex flex-col px-3 border-r border-white/20">
-    <!-- Top Brand + New Chat -->
-    <div class="flex items-center justify-between mb-3 px-1">
-      <div class="flex items-center gap-2">
-        <div class="ai-avatar w-8 h-8 rounded-full flex items-center justify-center">
-          <span class="hebrew-serif text-base font-bold text-white leading-none">ג</span>
+    <div id="drawerSearchBox" class="hidden mb-3 px-1">
+      <input id="drawerSearchInput" type="text" placeholder="Search chats..." class="w-full glass-row rounded-full px-3.5 py-1.5 text-xs outline-none" />
+    </div>
+
+    <!-- Quick Nav Items -->
+    <div class="space-y-0.5 mb-4 text-sm">
+      <button onclick="quickNav('images')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
+        <span>🖼️</span><span>Images & OCR</span>
+      </button>
+      <button onclick="quickNav('calc')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
+        <span>🔢</span><span>Gematria Calculator</span>
+      </button>
+      <button onclick="quickNav('library')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
+        <span>📚</span><span>Number Lookup</span>
+      </button>
+      <button onclick="openSettings('customize')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
+        <span>🎛️</span><span>Customize</span>
+      </button>
+      <button onclick="quickNav('explore')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
+        <span>✦</span><span>Explore Ciphers</span>
+      </button>
+    </div>
+
+    <!-- Scrollable Pinned + Recents -->
+    <div id="drawerChatsList" class="scroll-thin flex-1 overflow-y-auto space-y-4 px-1"></div>
+
+    <!-- Bottom Profile & Settings Bar (includes bottom-right PFP) -->
+    <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between gap-2 px-1 relative">
+      <button onclick="openSettings('main')" class="flex items-center gap-2.5 flex-1 min-w-0 py-1.5 px-2 rounded-2xl hover:bg-white/10 cursor-pointer text-left">
+        <div class="text-xs leading-tight flex-1 min-w-0">
+          <div id="drawerUserName" class="font-semibold truncate">Samuel</div>
+          <div id="drawerApiStatus" class="text-[10px] opacity-65 truncate">Checking API...</div>
         </div>
-        <span class="font-semibold text-sm tracking-tight">Recent Chats</span>
+      </button>
+
+      <!-- Bottom-Right PFP Upload/Switch -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="drawerNewChatFab" class="accent-grad px-3.5 py-2 rounded-full text-xs font-semibold text-white flex items-center gap-1.5 cursor-pointer">
+          <span>✎</span><span>Chat</span>
+        </button>
+        <label class="relative w-9 h-9 rounded-full overflow-hidden border border-white/35 cursor-pointer shrink-0" title="Change profile picture">
+          <img id="drawerPfpImg" src="" alt="Profile" class="w-full h-full object-cover" />
+          <input id="pfpUploadInput" type="file" accept="image/*" class="hidden" />
+        </label>
       </div>
-      <button id="closeSidebarBtn" class="liquid-glass-pill w-8 h-8 flex items-center justify-center cursor-pointer" title="Close">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M18 6L6 18M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <button id="sidebarNewChatBtn" class="send-btn w-full py-2.5 px-4 rounded-full text-sm font-semibold text-white flex items-center justify-center gap-2 mb-4 cursor-pointer">
-      <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4">
-        <path d="M12 5v14M5 12h14" />
-      </svg>
-      <span>New Chat</span>
-    </button>
-
-    <!-- Scrollable Chat History List -->
-    <div id="chatHistoryList" class="chat-scroll flex-1 overflow-y-auto space-y-4 pr-1">
-      <!-- Populated by JS -->
-    </div>
-
-    <!-- Bottom Quick Controls: Memory & Settings -->
-    <div class="pt-3 mt-2 border-t border-white/15 flex flex-col gap-2">
-      <button id="openMemoryFromSidebar" class="liquid-glass-pill w-full py-2.5 px-3.5 text-xs font-medium flex items-center justify-between cursor-pointer">
-        <span class="flex items-center gap-2">
-          <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" />
-            <path d="M9 21h6" />
-          </svg>
-          <span>Long-Term Memory</span>
-        </span>
-        <span id="sidebarMemoryCount" class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-[10px]">0</span>
-      </button>
-
-      <button id="openSettingsFromSidebar" class="liquid-glass-pill w-full py-2.5 px-3.5 text-xs font-medium flex items-center gap-2 cursor-pointer">
-        <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="3" />
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-        </svg>
-        <span>Settings & API Key</span>
-      </button>
     </div>
   </aside>
 
-  <!-- Main App Shell -->
+  <!-- =======================================================
+       3. MAIN CHAT APP SHELL
+       ======================================================= -->
   <div class="relative z-10 flex flex-col h-full w-full">
+    <!-- Top Bar: 3-line drawer | Upgrade pill | New Chat -->
+    <header class="shrink-0 px-3 sm:px-5 safe-top pb-2">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+        <button id="openDrawerBtn" class="pill-btn w-10 h-10 flex items-center justify-center cursor-pointer" title="Menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="17" x2="18" y2="17"/>
+          </svg>
+        </button>
 
-    <!-- Authentic iOS 26 Dynamic Top Navigation Bar -->
-    <header class="shrink-0 px-3 sm:px-5 safe-top pb-2 z-20">
-      <div class="liquid-glass max-w-5xl mx-auto rounded-full px-2.5 sm:px-4 py-2 flex items-center justify-between gap-2">
-        <!-- Left: Sidebar Toggle + Brand -->
-        <div class="flex items-center gap-2 min-w-0">
-          <button id="openSidebarBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center shrink-0 cursor-pointer" title="Recent Chats">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="15" y2="12" />
-              <line x1="4" y1="17" x2="18" y2="17" />
-            </svg>
-          </button>
+        <button id="upgradeBtn" class="pill-btn px-4 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+          <span class="text-emerald-300">✦</span>
+          <span>Upgrade</span>
+        </button>
 
-          <div class="leading-tight min-w-0">
-            <h1 id="activeChatTitle" class="font-semibold text-sm sm:text-base tracking-tight truncate">Gematria & Hebrew AI</h1>
-            <p class="hebrew-font text-[10px] sm:text-[11px] opacity-75 truncate" dir="rtl">גימטריה ועברית • זיכרון חכם</p>
-          </div>
-        </div>
-
-        <!-- Right: Action Pills -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="openCalcBtn" class="liquid-glass-pill px-2.5 sm:px-3 py-1.5 text-xs font-medium flex items-center gap-1 cursor-pointer" title="Live Gematria Calculator">
-            <span class="hebrew-font text-emerald-300 font-bold">א=1</span>
-            <span class="hidden sm:inline">Calc</span>
-          </button>
-
-          <button id="openMemoryBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer relative" title="Long-Term Memory">
-            <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" />
-              <path d="M9 21h6" />
-            </svg>
-            <span id="headerMemoryDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-300"></span>
-          </button>
-
-          <button id="openSettingsBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer" title="Settings & API Key">
-            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-            </svg>
-          </button>
-
-          <button id="themeToggleBtn" class="liquid-glass-pill w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center cursor-pointer" title="Toggle Theme">
-            <svg id="themeIconSun" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-            </svg>
-            <svg id="themeIconMoon" viewBox="0 0 24 24" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-            </svg>
-          </button>
-        </div>
+        <button id="headerNewChatBtn" class="pill-btn w-10 h-10 flex items-center justify-center cursor-pointer" title="New Chat">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
       </div>
     </header>
 
-    <!-- Scrollable Chat Conversation Area -->
-    <main id="chatContainer" class="chat-scroll flex-1 overflow-y-auto px-3 sm:px-5 pb-36 pt-3">
-      <div id="chatMessages" class="max-w-3xl mx-auto flex flex-col gap-5">
-        <!-- Populated dynamically -->
-      </div>
+    <!-- Chat Feed -->
+    <main id="chatScroll" class="scroll-thin flex-1 overflow-y-auto px-3 sm:px-5 pb-40 pt-2">
+      <div id="chatFeed" class="max-w-2xl mx-auto flex flex-col gap-5"></div>
     </main>
 
-    <!-- Floating iOS 26 Liquid Glass Input Dock -->
+    <!-- Floating Bottom Input Dock -->
     <footer class="fixed bottom-0 left-0 right-0 z-20 px-3 sm:px-5 safe-bottom pt-2 pointer-events-none">
-      <div class="max-w-3xl mx-auto pointer-events-auto flex flex-col gap-2">
-
-        <!-- Image Preview Pill -->
-        <div id="imagePreviewBar" class="hidden liquid-glass-pill self-start px-2.5 py-2 flex items-center gap-2.5">
-          <img id="imagePreviewThumb" src="" alt="Preview" class="w-10 h-10 rounded-xl object-cover border border-white/30" />
-          <div class="text-xs pr-1">
-            <p class="font-medium truncate max-w-[160px]" id="imagePreviewName">photo.jpg</p>
-            <p class="opacity-70 text-[10px]">Ready to analyze</p>
-          </div>
-          <button id="removeImageBtn" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer">
-            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12" /></svg>
-          </button>
+      <div class="max-w-2xl mx-auto pointer-events-auto flex flex-col gap-2">
+        <div id="photoPreviewPill" class="hidden pill-btn self-start px-3 py-1.5 flex items-center gap-2 text-xs">
+          <img id="photoPreviewImg" src="" class="w-7 h-7 rounded-full object-cover" />
+          <span id="photoPreviewName" class="truncate max-w-[160px]">photo.jpg</span>
+          <button id="clearPhotoBtn" class="opacity-75 hover:opacity-100 cursor-pointer">✕</button>
         </div>
 
-        <!-- Inline Quick Hebrew Keyboard Strip -->
-        <div id="quickHebrewStrip" class="hidden liquid-glass rounded-2xl p-2 flex flex-wrap gap-1 justify-center" dir="rtl"></div>
+        <div id="hebrewStrip" class="hidden glass rounded-2xl p-2 flex flex-wrap gap-1 justify-center" dir="rtl"></div>
 
-        <!-- Main Pill Input Bar -->
-        <div class="liquid-glass rounded-[30px] px-2.5 py-2 flex items-end gap-2 shadow-2xl">
-          <input type="file" id="photoInput" accept="image/*" class="hidden" />
+        <div class="glass rounded-[28px] px-2.5 py-2 flex items-end gap-2 shadow-2xl">
+          <input id="chatPhotoInput" type="file" accept="image/*" class="hidden" />
+          <button id="plusMenuBtn" class="pill-btn w-10 h-10 shrink-0 flex items-center justify-center text-xl cursor-pointer" title="Photo or Hebrew Keyboard">+</button>
 
-          <button id="uploadPhotoBtn" class="liquid-glass-pill w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer" title="Upload photo">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9">
-              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-            </svg>
+          <textarea id="chatInput" rows="1" dir="auto" placeholder="Ask Gematria AI or enter a number..." class="flex-1 bg-transparent border-0 outline-none resize-none text-sm sm:text-base py-2 px-1 max-h-32 leading-snug"></textarea>
+
+          <button id="micBtn" class="pill-btn w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer" title="Speak Hebrew or English">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
           </button>
 
-          <button id="toggleHebrewKbBtn" class="liquid-glass-pill w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer hebrew-font font-bold text-base" title="Hebrew Letters">
-            אב
-          </button>
-
-          <textarea
-            id="chatInput"
-            rows="1"
-            dir="auto"
-            placeholder="Ask anything about Gematria or Hebrew..."
-            class="flex-1 bg-transparent border-0 outline-none resize-none text-sm sm:text-base py-2 px-1 max-h-32 leading-snug placeholder:opacity-60"
-            style="color: var(--text-primary);"
-          ></textarea>
-
-          <button id="sendBtn" class="send-btn w-10 h-10 rounded-full shrink-0 flex items-center justify-center cursor-pointer text-white" title="Send">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="19" x2="12" y2="5" />
-              <polyline points="5 12 12 5 19 12" />
-            </svg>
+          <button id="sendBtn" class="accent-grad w-10 h-10 rounded-full shrink-0 flex items-center justify-center text-white cursor-pointer" title="Send">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
           </button>
         </div>
-
-        <p class="text-center text-[10px] opacity-55">
-          Chats & Long-Term Memory stay saved privately on this device
-        </p>
       </div>
     </footer>
   </div>
 
-  <!-- Long-Term Memory Modal -->
-  <div id="memoryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-md">
-    <div class="liquid-glass modal-spring w-full max-w-lg rounded-[32px] p-5 sm:p-6 max-h-[88vh] flex flex-col">
-      <div class="flex items-center justify-between mb-3">
-        <div>
-          <h3 class="text-lg font-semibold flex items-center gap-2">
-            <span>Long-Term Memory</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-400/20 text-emerald-200">Active</span>
-          </h3>
-          <p class="text-xs opacity-70">Facts remembered across every chat. Try saying "Remember that I prefer Mispar Katan."</p>
-        </div>
-        <button id="closeMemoryBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center cursor-pointer">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+  <!-- =======================================================
+       4. UPGRADE MODAL ("Subscriptions Coming Soon")
+       ======================================================= -->
+  <div id="upgradeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="glass w-full max-w-sm rounded-[32px] p-6 text-center">
+      <div class="accent-grad w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">✦</div>
+      <h3 class="text-xl font-semibold">Subscriptions Coming Soon</h3>
+      <p class="text-xs mt-2 leading-relaxed" style="color: var(--text-muted);">
+        Pro Gematria cloud sync, voice-to-voice CarPlay-safe audio packs, and team family plans are on the way. For now, your free Gemini API key + offline engine are ready to use.
+      </p>
+      <div class="glass-row rounded-2xl p-3.5 mt-4 text-left text-xs space-y-1.5">
+        <div class="flex justify-between"><span>Cloud Sync</span><span class="text-emerald-300">Planned</span></div>
+        <div class="flex justify-between"><span>Expanded Kabbalah Lexicon</span><span class="text-emerald-300">Planned</span></div>
+        <div class="flex justify-between"><span>Current Tier</span><span>Free + BYO Key</span></div>
+      </div>
+      <button onclick="closeModal('upgradeModal')" class="accent-grad w-full py-2.5 rounded-full text-sm font-semibold text-white mt-5 cursor-pointer">Got it</button>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       5. FULL-SCREEN SETTINGS MODAL (Matches Screenshots)
+       ======================================================= -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex flex-col glass safe-top safe-bottom">
+    <div class="max-w-xl w-full mx-auto flex items-center justify-between px-4 pb-3 border-b border-white/10">
+      <button onclick="closeModal('settingsModal')" class="pill-btn w-10 h-10 flex items-center justify-center cursor-pointer">✕</button>
+      <h2 class="text-base font-semibold">Settings</h2>
+      <button onclick="showToast('All settings save automatically')" class="pill-btn w-10 h-10 flex items-center justify-center text-sm cursor-pointer">ⓘ</button>
+    </div>
+
+    <div class="scroll-thin flex-1 overflow-y-auto px-4 py-4">
+      <div class="max-w-xl mx-auto space-y-4">
+
+        <!-- Upgrade Banner -->
+        <button onclick="openModal('upgradeModal')" class="w-full glass-row rounded-3xl p-4 flex items-center justify-between text-left cursor-pointer">
+          <div>
+            <div class="font-semibold text-sm">Do more with Gematria AI</div>
+            <div class="text-xs opacity-65">Subscriptions Coming Soon</div>
+          </div>
+          <span class="pill-btn px-3.5 py-1.5 text-xs font-semibold">Upgrade</span>
         </button>
-      </div>
 
-      <!-- Add new memory -->
-      <div class="flex gap-2 mb-4">
-        <input id="newMemoryInput" type="text" placeholder="Add a note (e.g. I'm learning Biblical Hebrew)..." class="liquid-glass rounded-full px-4 py-2.5 text-sm flex-1 outline-none bg-transparent" style="color: var(--text-primary);" />
-        <button id="addMemoryBtn" class="send-btn px-4 py-2.5 rounded-full text-xs font-semibold text-white cursor-pointer shrink-0">Save</button>
-      </div>
+        <!-- Account Section -->
+        <div class="glass-row rounded-3xl overflow-hidden divide-y divide-white/10">
+          <div class="p-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img id="settingsPfpImg" src="" class="w-9 h-9 rounded-full object-cover border border-white/30" />
+              <div>
+                <div id="settingsAccountName" class="text-sm font-semibold">Samuel</div>
+                <div class="text-[11px] opacity-60">Private local profile</div>
+              </div>
+            </div>
+            <label class="pill-btn px-3 py-1 text-xs cursor-pointer">
+              Change PFP
+              <input type="file" accept="image/*" onchange="handlePfpFile(event)" class="hidden" />
+            </label>
+          </div>
+          <button onclick="switchAccountFlow()" class="w-full p-3.5 flex items-center gap-3 text-sm hover:bg-white/5 cursor-pointer text-left">
+            <span class="text-lg leading-none">+</span>
+            <span>Switch or add account</span>
+          </button>
+        </div>
 
-      <!-- Memory List -->
-      <div id="memoryList" class="chat-scroll flex-1 overflow-y-auto space-y-2 pr-1 min-h-[120px]">
-        <!-- Populated by JS -->
-      </div>
+        <!-- Gemini API Key & Connection (Fixed Persistence) -->
+        <div class="glass-row rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold text-sm">Gemini API Key</div>
+            <span id="apiBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10">Not set</span>
+          </div>
+          <input id="settingsApiKey" type="password" autocomplete="off" placeholder="Paste Google AI Studio key" class="w-full glass-row rounded-2xl px-3.5 py-2.5 text-sm outline-none" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="settingsModel" class="glass-row rounded-2xl px-3 py-2 text-xs outline-none bg-transparent">
+              <option value="gemini-2.5-flash" class="bg-slate-900">gemini-2.5-flash (Recommended)</option>
+              <option value="gemini-3.8-flash" class="bg-slate-900">gemini-3.8-flash</option>
+              <option value="gemini-2.5-flash-lite" class="bg-slate-900">gemini-2.5-flash-lite</option>
+            </select>
+            <div class="flex gap-2">
+              <button id="saveApiBtn" class="accent-grad flex-1 rounded-full text-xs font-semibold text-white py-2 cursor-pointer">Save Key</button>
+              <button id="testApiBtn" class="pill-btn flex-1 rounded-full text-xs font-semibold py-2 cursor-pointer">Test</button>
+            </div>
+          </div>
+          <p id="apiTestResult" class="text-xs opacity-75"></p>
+        </div>
 
-      <!-- Toggle Memory On/Off -->
-      <div class="pt-3 mt-3 border-t border-white/15 flex items-center justify-between">
-        <label class="text-xs font-medium flex items-center gap-2 cursor-pointer">
-          <input id="memoryEnabledToggle" type="checkbox" class="accent-emerald-400 w-4 h-4" />
-          <span>Use Memory in AI replies</span>
-        </label>
-        <button id="clearMemoryBtn" class="text-xs text-rose-300 hover:text-rose-200 cursor-pointer">Clear All</button>
+        <!-- Customize Section -->
+        <div id="settingsCustomizeCard" class="glass-row rounded-3xl overflow-hidden divide-y divide-white/10">
+          <div class="p-3.5">
+            <div class="text-sm font-semibold">Customize</div>
+            <div class="text-xs opacity-60">Personality & Long-Term Memory</div>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-3">
+            <span class="text-sm">Personality</span>
+            <select id="settingsPersonality" class="glass-row rounded-xl px-3 py-1.5 text-xs outline-none bg-transparent">
+              <option value="Scholarly" class="bg-slate-900">Scholarly</option>
+              <option value="Warm & Clear" class="bg-slate-900">Warm & Clear</option>
+              <option value="Concise" class="bg-slate-900">Concise</option>
+            </select>
+          </div>
+          <div class="p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-sm">Long-Term Memory</span>
+              <input id="settingsMemoryToggle" type="checkbox" class="accent-emerald-400 w-4 h-4" />
+            </div>
+            <div class="flex gap-2">
+              <input id="memoryAddInput" type="text" placeholder="Add memory (e.g. Dad likes Mispar Katan)" class="flex-1 glass-row rounded-full px-3.5 py-1.5 text-xs outline-none" />
+              <button id="memoryAddBtn" class="pill-btn px-3 py-1.5 text-xs font-semibold cursor-pointer">Add</button>
+            </div>
+            <div id="settingsMemoryList" class="space-y-1.5 pt-1"></div>
+          </div>
+        </div>
+
+        <!-- General Section -->
+        <div class="glass-row rounded-3xl overflow-hidden divide-y divide-white/10 text-sm">
+          <div class="p-3.5 flex items-center justify-between">
+            <span>Nickname</span>
+            <input id="settingsNickname" type="text" class="glass-row rounded-xl px-3 py-1 text-xs w-36 outline-none text-right" />
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <span>Appearance</span>
+            <select id="settingsAppearance" class="glass-row rounded-xl px-3 py-1 text-xs outline-none bg-transparent">
+              <option value="dark" class="bg-slate-900">Dark Glass</option>
+              <option value="light" class="bg-slate-900">Light Glass</option>
+            </select>
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <span>Accent color</span>
+            <select id="settingsAccent" class="glass-row rounded-xl px-3 py-1 text-xs outline-none bg-transparent">
+              <option value="sapphire" class="bg-slate-900">Sapphire & Emerald</option>
+              <option value="emerald" class="bg-slate-900">Emerald</option>
+              <option value="orange" class="bg-slate-900">Amber / Orange</option>
+            </select>
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <span>App language</span>
+            <select id="settingsLang" class="glass-row rounded-xl px-3 py-1 text-xs outline-none bg-transparent">
+              <option value="en-US" class="bg-slate-900">English</option>
+              <option value="he-IL" class="bg-slate-900">עברית (Hebrew)</option>
+            </select>
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <span>Auto-read replies (TTS)</span>
+            <input id="settingsAutoTts" type="checkbox" class="accent-emerald-400 w-4 h-4" />
+          </div>
+          <div class="p-3.5 flex items-center justify-between">
+            <span>Haptic feedback</span>
+            <input id="settingsHaptics" type="checkbox" class="accent-emerald-400 w-4 h-4" />
+          </div>
+        </div>
+
+        <!-- Storage & Log Out -->
+        <div class="glass-row rounded-3xl overflow-hidden divide-y divide-white/10 text-sm">
+          <button onclick="exportUserData()" class="w-full p-3.5 text-left hover:bg-white/5 cursor-pointer">Export chats & memory (JSON)</button>
+          <button onclick="clearUserChats()" class="w-full p-3.5 text-left text-amber-300 hover:bg-white/5 cursor-pointer">Clear current user's chats</button>
+          <button onclick="logoutUser()" class="w-full p-3.5 text-left text-rose-400 font-semibold hover:bg-white/5 cursor-pointer">Log out</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Settings & API Key Modal -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-md">
-    <div class="liquid-glass modal-spring w-full max-w-md rounded-[32px] p-5 sm:p-6">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 class="text-lg font-semibold">Settings</h3>
-          <p class="text-xs opacity-70">Configure Gemini API & saved data</p>
-        </div>
-        <button id="closeSettingsBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center cursor-pointer">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
-        </button>
+  <!-- =======================================================
+       6. GEMATRIA CALCULATOR MODAL
+       ======================================================= -->
+  <div id="calcModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="glass w-full max-w-md rounded-[32px] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold">Gematria Calculator</h3>
+        <button onclick="closeModal('calcModal')" class="pill-btn w-8 h-8 flex items-center justify-center cursor-pointer">✕</button>
       </div>
-
-      <div class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium opacity-80 mb-1.5">Gemini API Key (saved only on this device)</label>
-          <input id="apiKeyInput" type="password" placeholder="Paste AIza... key here (optional)" class="liquid-glass w-full rounded-2xl px-4 py-2.5 text-sm outline-none bg-transparent" style="color: var(--text-primary);" />
-          <p class="text-[10px] opacity-60 mt-1">Without a key, the built-in Gematria engine still answers Hebrew & Gematria math instantly.</p>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium opacity-80 mb-1.5">Gemini Model</label>
-          <input id="modelInput" type="text" placeholder="gemini-2.5-flash" class="liquid-glass w-full rounded-2xl px-4 py-2.5 text-sm outline-none bg-transparent" style="color: var(--text-primary);" />
-        </div>
-
-        <button id="saveSettingsBtn" class="send-btn w-full py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer">
-          Save Settings
-        </button>
-
-        <div class="pt-3 border-t border-white/15 flex items-center justify-between gap-2">
-          <button id="exportDataBtn" class="liquid-glass-pill flex-1 py-2 text-xs font-medium cursor-pointer">Export Chats</button>
-          <button id="wipeAllDataBtn" class="liquid-glass-pill flex-1 py-2 text-xs font-medium text-rose-300 cursor-pointer">Reset App</button>
-        </div>
+      <input id="calcWordInput" type="text" dir="rtl" placeholder="הקלד מילה או מספר..." class="w-full glass-row rounded-2xl px-4 py-2.5 hebrew-font text-xl outline-none" />
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="glass-row rounded-2xl p-2.5"><div class="text-[10px] opacity-60">Hechrechi</div><div id="calcStd" class="text-lg font-bold text-sky-300">0</div></div>
+        <div class="glass-row rounded-2xl p-2.5"><div class="text-[10px] opacity-60">Siduri</div><div id="calcOrd" class="text-lg font-bold text-emerald-300">0</div></div>
+        <div class="glass-row rounded-2xl p-2.5"><div class="text-[10px] opacity-60">Katan</div><div id="calcKat" class="text-lg font-bold text-teal-200">0</div></div>
       </div>
+      <div id="calcMatches" class="text-xs opacity-80 min-h-[24px]"></div>
+      <button id="calcAskBtn" class="accent-grad w-full py-2.5 rounded-full text-sm font-semibold text-white cursor-pointer">Send to Chat</button>
     </div>
   </div>
 
-  <!-- Live Gematria Calculator Modal -->
-  <div id="calcModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-md">
-    <div class="liquid-glass modal-spring w-full max-w-xl rounded-[32px] p-5 sm:p-6 max-h-[90vh] overflow-y-auto chat-scroll">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 class="text-lg font-semibold flex items-center gap-2">
-            <span>Live Gematria Calculator</span>
-            <span class="hebrew-font text-emerald-300 text-base">מחשבון</span>
-          </h3>
-          <p class="text-xs opacity-70">Type Hebrew or tap letters below for instant breakdowns</p>
-        </div>
-        <button id="closeCalcBtn" class="liquid-glass-pill w-9 h-9 flex items-center justify-center cursor-pointer">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12" /></svg>
-        </button>
-      </div>
-
-      <div class="liquid-glass rounded-2xl px-4 py-3 flex items-center gap-2 mb-4">
-        <input id="calcInput" type="text" dir="rtl" placeholder="הקלד מילה בעברית (e.g. שלום)" class="hebrew-font text-2xl bg-transparent border-0 outline-none flex-1 placeholder:text-sm placeholder:opacity-50" style="color: var(--text-primary);" />
-        <button id="calcClearBtn" class="text-xs px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer">Clear</button>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2.5 mb-4">
-        <div class="liquid-glass rounded-2xl p-3 text-center">
-          <div class="text-[11px] opacity-70 mb-1">Standard</div>
-          <div id="valHechrechi" class="text-2xl font-bold text-sky-300">0</div>
-          <div class="text-[10px] opacity-60">Hechrechi</div>
-        </div>
-        <div class="liquid-glass rounded-2xl p-3 text-center">
-          <div class="text-[11px] opacity-70 mb-1">Ordinal</div>
-          <div id="valSiduri" class="text-2xl font-bold text-emerald-300">0</div>
-          <div class="text-[10px] opacity-60">Siduri</div>
-        </div>
-        <div class="liquid-glass rounded-2xl p-3 text-center">
-          <div class="text-[11px] opacity-70 mb-1">Reduced</div>
-          <div id="valKatan" class="text-2xl font-bold text-teal-200">0</div>
-          <div class="text-[10px] opacity-60">Katan</div>
-        </div>
-      </div>
-
-      <div class="mb-4">
-        <div class="text-xs font-medium opacity-75 mb-2">Letter Breakdown</div>
-        <div id="calcBreakdown" class="flex flex-wrap gap-1.5 min-h-[40px]" dir="rtl"></div>
-      </div>
-
-      <div class="mb-5">
-        <div class="text-xs font-medium opacity-75 mb-2">On-Screen Hebrew Keyboard</div>
-        <div id="calcKeyboard" class="flex flex-wrap gap-1.5 justify-center" dir="rtl"></div>
-      </div>
-
-      <button id="sendCalcToChatBtn" class="send-btn w-full py-3 rounded-full text-sm font-semibold text-white cursor-pointer flex items-center justify-center gap-2">
-        <span>Ask AI About This Word</span>
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-[60] liquid-glass-pill px-4 py-2 text-xs font-medium shadow-xl whitespace-nowrap"></div>
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] pill-btn px-4 py-2 text-xs font-medium shadow-xl"></div>
 
   <script>
     // =========================================================
-    // 1. STORAGE KEYS & STATE
+    // GEMATRIA & REVERSE NUMBER DICTIONARY (OFFLINE ENGINE)
     // =========================================================
-    const STORE_CHATS = 'gematria_ai_chats_v2';
-    const STORE_ACTIVE = 'gematria_ai_active_v2';
-    const STORE_MEMORY = 'gematria_ai_memory_v2';
-    const STORE_SETTINGS = 'gematria_ai_settings_v2';
-
-    const HEBREW_DATA = {
-      'א': { name: 'Alef', val: 1, ord: 1 }, 'ב': { name: 'Bet', val: 2, ord: 2 },
-      'ג': { name: 'Gimel', val: 3, ord: 3 }, 'ד': { name: 'Dalet', val: 4, ord: 4 },
-      'ה': { name: 'He', val: 5, ord: 5 }, 'ו': { name: 'Vav', val: 6, ord: 6 },
-      'ז': { name: 'Zayin', val: 7, ord: 7 }, 'ח': { name: 'Chet', val: 8, ord: 8 },
-      'ט': { name: 'Tet', val: 9, ord: 9 }, 'י': { name: 'Yod', val: 10, ord: 10 },
-      'כ': { name: 'Kaf', val: 20, ord: 11 }, 'ך': { name: 'Kaf Sofit', val: 20, ord: 11 },
-      'ל': { name: 'Lamed', val: 30, ord: 12 }, 'מ': { name: 'Mem', val: 40, ord: 13 },
-      'ם': { name: 'Mem Sofit', val: 40, ord: 13 }, 'נ': { name: 'Nun', val: 50, ord: 14 },
-      'ן': { name: 'Nun Sofit', val: 50, ord: 14 }, 'ס': { name: 'Samekh', val: 60, ord: 15 },
-      'ע': { name: 'Ayin', val: 70, ord: 16 }, 'פ': { name: 'Pe', val: 80, ord: 17 },
-      'ף': { name: 'Pe Sofit', val: 80, ord: 17 }, 'צ': { name: 'Tsadi', val: 90, ord: 18 },
-      'ץ': { name: 'Tsadi Sofit', val: 90, ord: 18 }, 'ק': { name: 'Qof', val: 100, ord: 19 },
-      'ר': { name: 'Resh', val: 200, ord: 20 }, 'ש': { name: 'Shin', val: 300, ord: 21 },
-      'ת': { name: 'Tav', val: 400, ord: 22 }
+    const HEBREW_MAP = {
+      'א':{n:'Alef',v:1,o:1},'ב':{n:'Bet',v:2,o:2},'ג':{n:'Gimel',v:3,o:3},'ד':{n:'Dalet',v:4,o:4},
+      'ה':{n:'He',v:5,o:5},'ו':{n:'Vav',v:6,o:6},'ז':{n:'Zayin',v:7,o:7},'ח':{n:'Chet',v:8,o:8},
+      'ט':{n:'Tet',v:9,o:9},'י':{n:'Yod',v:10,o:10},'כ':{n:'Kaf',v:20,o:11},'ך':{n:'Kaf Sofit',v:20,o:11},
+      'ל':{n:'Lamed',v:30,o:12},'מ':{n:'Mem',v:40,o:13},'ם':{n:'Mem Sofit',v:40,o:13},'נ':{n:'Nun',v:50,o:14},
+      'ן':{n:'Nun Sofit',v:50,o:14},'ס':{n:'Samekh',v:60,o:15},'ע':{n:'Ayin',v:70,o:16},'פ':{n:'Pe',v:80,o:17},
+      'ף':{n:'Pe Sofit',v:80,o:17},'צ':{n:'Tsadi',v:90,o:18},'ץ':{n:'Tsadi Sofit',v:90,o:18},'ק':{n:'Qof',v:100,o:19},
+      'ר':{n:'Resh',v:200,o:20},'ש':{n:'Shin',v:300,o:21},'ת':{n:'Tav',v:400,o:22}
     };
-    const KEYBOARD_LETTERS = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','ך','ם','ן','ף','ץ'];
+    const KEY_LETTERS = Object.keys(HEBREW_MAP).filter(k => !'ךםןףץ'.includes(k)).concat(['ך','ם','ן','ף','ץ']);
+    const NUMBER_WORDS = {
+      1:'אחד (One)', 7:'שבת (Shabbat)', 8:'חי (reduced) / שמונה', 13:'אהבה (Love) / אחד (Echo)',
+      17:'טוב (Good)', 18:'חי (Chai - Life)', 26:'יהוה (Havayah)', 32:'לב (Heart)',
+      36:'ל״ו (Lamed-Vav)', 72:'חסד (Chesed)', 86:'אלהים (Elohim)', 216:'גבורה (Ge\'vurah)',
+      358:'משיח (Mashiach) / נחש', 541:'ישראל (Yisrael)', 613:'תרי״ג (Mitzvot)'
+    };
 
-    let chats = loadJSON(STORE_CHATS, []);
-    let activeChatId = localStorage.getItem(STORE_ACTIVE) || null;
-    let memories = loadJSON(STORE_MEMORY, []);
-    let settings = loadJSON(STORE_SETTINGS, {
+    const reduceDigit = n => { let x = Math.abs(n); while (x >= 10) x = String(x).split('').reduce((a,b)=>a+Number(b),0); return x; };
+    function calcGematria(str) {
+      let std = 0, ord = 0, kat = 0, letters = [];
+      for (const ch of str) {
+        if (HEBREW_MAP[ch]) {
+          const d = HEBREW_MAP[ch];
+          const k = reduceDigit(d.v);
+          std += d.v; ord += d.o; kat += k;
+          letters.push({ ch, ...d, k });
+        }
+      }
+      return { std, ord, kat, letters };
+    }
+
+    // =========================================================
+    // ACCOUNT & PER-USER STORAGE
+    // =========================================================
+    const AUTH_KEY = 'gematria_accounts_v1';
+    const SESSION_KEY = 'gematria_session_v1';
+
+    let accounts = JSON.parse(localStorage.getItem(AUTH_KEY) || '{}');
+    let currentUser = localStorage.getItem(SESSION_KEY) || null;
+    let userData = null;
+    let pendingPhoto = null;
+    let authMode = 'login';
+
+    const defaultProfile = (name) => ({
+      nickname: name,
+      pfp: 'apple-touch-icon.JPEG?v=1',
       apiKey: '',
       model: 'gemini-2.5-flash',
+      personality: 'Scholarly',
+      appearance: 'dark',
+      accent: 'sapphire',
+      lang: 'en-US',
+      autoTts: false,
+      haptics: true,
       memoryEnabled: true,
-      theme: 'dark'
+      memories: [],
+      activeChatId: null,
+      chats: [
+        { id: 'c_pin_1', title: 'Casual Greeting', pinned: true, updatedAt: Date.now() - 40000, messages: [] },
+        { id: 'c_pin_2', title: 'Torah & Gematria', pinned: true, updatedAt: Date.now() - 30000, messages: [] },
+        { id: 'c_pin_3', title: 'Roots & Numbers', pinned: true, updatedAt: Date.now() - 20000, messages: [] }
+      ]
     });
-    let pendingImage = null;
-    let isSpeaking = false;
 
-    const BASE_SYSTEM_PROMPT = `You are a warm, deeply knowledgeable scholar of Hebrew linguistics, Biblical & Modern Hebrew, Gematria (Mispar Hechrechi, Mispar Gadol, Mispar Katan, Mispar Siduri, Atbash, Albam, Kolel), Kabbalah/Pardes concepts, and Jewish textual traditions.
-When answering:
-- Present Hebrew words clearly with niqqud when helpful, plus transliteration and English meaning.
-- Show clean letter-by-letter breakdowns (tables or bullets) when calculating Gematria and verify arithmetic carefully.
-- If an image is uploaded, transcribe the Hebrew, translate it, and give Gematria/linguistic insights.
-- Be clear, respectful, and conversational like ChatGPT.`;
+    function userStorageKey(user) { return 'gematria_user_' + encodeURIComponent(user); }
 
-    function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-    function saveChats() { localStorage.setItem(STORE_CHATS, JSON.stringify(chats)); }
-    function saveMemories() { localStorage.setItem(STORE_MEMORY, JSON.stringify(memories)); updateMemoryBadges(); }
-    function saveSettings() { localStorage.setItem(STORE_SETTINGS, JSON.stringify(settings)); }
-
-    function reduceToSingleDigit(num) {
-      let s = Math.abs(num);
-      while (s >= 10) s = String(s).split('').reduce((a, b) => a + parseInt(b, 10), 0);
-      return s;
-    }
-    function calculateGematria(text) {
-      let hechrechi = 0, siduri = 0, katan = 0;
-      const letters = [];
-      for (const ch of text) {
-        if (HEBREW_DATA[ch]) {
-          const info = HEBREW_DATA[ch];
-          const kVal = reduceToSingleDigit(info.val);
-          hechrechi += info.val; siduri += info.ord; katan += kVal;
-          letters.push({ char: ch, name: info.name, val: info.val, ord: info.ord, katan: kVal });
-        }
-      }
-      return { hechrechi, siduri, katan, letters };
+    function loadUser(user) {
+      currentUser = user;
+      localStorage.setItem(SESSION_KEY, user);
+      const raw = localStorage.getItem(userStorageKey(user));
+      userData = raw ? { ...defaultProfile(user), ...JSON.parse(raw) } : defaultProfile(user);
+      if (!userData.chats?.length) userData.chats = defaultProfile(user).chats;
+      if (!userData.activeChatId) userData.activeChatId = userData.chats[0].id;
+      saveUser();
+      applyUserUI();
+      renderDrawer();
+      renderFeed();
     }
 
-    // =========================================================
-    // 2. DOM REFERENCES
-    // =========================================================
-    const el = (id) => document.getElementById(id);
-    const chatMessages = el('chatMessages');
-    const chatContainer = el('chatContainer');
-    const chatInput = el('chatInput');
-    const sendBtn = el('sendBtn');
-    const activeChatTitle = el('activeChatTitle');
-    const toast = el('toast');
+    function saveUser() {
+      if (!currentUser || !userData) return;
+      localStorage.setItem(userStorageKey(currentUser), JSON.stringify(userData));
+    }
 
-    const historySidebar = el('historySidebar');
-    const sidebarBackdrop = el('sidebarBackdrop');
-    const chatHistoryList = el('chatHistoryList');
+    function haptic(ms = 12) {
+      if (userData?.haptics && navigator.vibrate) navigator.vibrate(ms);
+    }
 
-    const memoryModal = el('memoryModal');
-    const memoryList = el('memoryList');
-    const newMemoryInput = el('newMemoryInput');
-    const memoryEnabledToggle = el('memoryEnabledToggle');
-
-    const settingsModal = el('settingsModal');
-    const apiKeyInput = el('apiKeyInput');
-    const modelInput = el('modelInput');
-
-    // =========================================================
-    // 3. UTILITIES: Toast, Copy, TTS, Markdown
-    // =========================================================
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.add('hidden'), 2400);
     }
 
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('Copied to clipboard'); }
-      catch { showToast('Could not copy'); }
-      document.body.removeChild(ta);
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    // Auth UI
+    function renderSavedAccounts() {
+      const names = Object.keys(accounts);
+      const wrap = document.getElementById('savedAccountsWrap');
+      const list = document.getElementById('savedAccountsList');
+      if (!names.length) return wrap.classList.add('hidden');
+      wrap.classList.remove('hidden');
+      list.innerHTML = names.map(n => `<button onclick="quickLogin('${esc(n)}')" class="pill-btn px-3 py-1 text-xs cursor-pointer">${esc(n)}</button>`).join('');
     }
 
-    function speakText(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Read aloud not supported here');
-        return;
+    window.quickLogin = (name) => {
+      document.getElementById('authGate').classList.add('hidden');
+      loadUser(name);
+    };
+
+    document.getElementById('authTabLogin').onclick = () => {
+      authMode = 'login';
+      document.getElementById('authTabLogin').classList.add('bg-white/15');
+      document.getElementById('authTabSignup').classList.remove('bg-white/15');
+    };
+    document.getElementById('authTabSignup').onclick = () => {
+      authMode = 'signup';
+      document.getElementById('authTabSignup').classList.add('bg-white/15');
+      document.getElementById('authTabLogin').classList.remove('bg-white/15');
+    };
+
+    document.getElementById('authSubmitBtn').onclick = () => {
+      const name = document.getElementById('authNickname').value.trim();
+      const pin = document.getElementById('authPin').value.trim();
+      const err = document.getElementById('authError');
+      if (!name || pin.length < 3) { err.textContent = 'Enter a nickname and a 3+ character PIN.'; err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+      if (authMode === 'login') {
+        if (accounts[name] && accounts[name].pin !== pin) { err.textContent = 'Incorrect PIN for this account.'; err.classList.remove('hidden'); return; }
+        accounts[name] = { pin };
+      } else {
+        accounts[name] = { pin };
       }
-      window.speechSynthesis.cancel();
-      if (isSpeaking) { isSpeaking = false; return; }
-      const clean = text.replace(/[#*`_|]/g, ' ').replace(/\s+/g, ' ').trim();
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.rate = 0.96;
-      utter.onend = () => { isSpeaking = false; };
-      utter.onerror = () => { isSpeaking = false; };
-      isSpeaking = true;
-      window.speechSynthesis.speak(utter);
-      showToast('Reading aloud...');
+      localStorage.setItem(AUTH_KEY, JSON.stringify(accounts));
+      document.getElementById('authGate').classList.add('hidden');
+      loadUser(name);
+    };
+
+    document.getElementById('authGuestBtn').onclick = () => {
+      document.getElementById('authGate').classList.add('hidden');
+      loadUser('Guest');
+    };
+
+    function logoutUser() {
+      closeModal('settingsModal');
+      closeDrawer();
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      renderSavedAccounts();
+      document.getElementById('authGate').classList.remove('hidden');
     }
 
-    function escapeHtml(s) {
-      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function renderMarkdown(md) {
-      let html = escapeHtml(md);
-      html = html.replace(/(\|.+\|\n\|[-:| ]+\|\n(?:\|.+\|\n?)+)/g, (table) => {
-        const rows = table.trim().split('\n').filter(r => !/^\|[-:| ]+\|$/.test(r));
-        if (!rows.length) return table;
-        const head = rows[0].split('|').slice(1, -1).map(c => `<th>${c.trim()}</th>`).join('');
-        const body = rows.slice(1).map(r => `<tr>${r.split('|').slice(1, -1).map(c => `<td>${c.trim()}</td>`).join('')}</tr>`).join('');
-        return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
-      });
-      html = html.replace(/^#{1,3} (.+)$/gm, '<h3>$1</h3>');
-      html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-      html = html.replace(/(?:^[-*] .+(?:\n|$))+/gm, (list) => {
-        const items = list.trim().split('\n').map(l => `<li>${l.replace(/^[-*] /, '')}</li>`).join('');
-        return `<ul>${items}</ul>`;
-      });
-      return html.split(/\n{2,}/).map(b => (b.startsWith('<h3') || b.startsWith('<ul') || b.startsWith('<table')) ? b : `<p>${b.replace(/\n/g, '<br>')}</p>`).join('');
-    }
-
-    function scrollToBottom() {
-      requestAnimationFrame(() => chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' }));
+    function switchAccountFlow() {
+      closeModal('settingsModal');
+      closeDrawer();
+      renderSavedAccounts();
+      document.getElementById('authGate').classList.remove('hidden');
     }
 
     // =========================================================
-    // 4. CHAT MANAGEMENT (Create, Switch, Rename, Delete)
+    // UI SYNC, DRAWER & SETTINGS
+    // =========================================================
+    function applyUserUI() {
+      document.body.classList.toggle('light-mode', userData.appearance === 'light');
+      document.body.setAttribute('data-accent', userData.accent || 'sapphire');
+      document.getElementById('drawerUserName').textContent = userData.nickname || currentUser;
+      document.getElementById('settingsAccountName').textContent = userData.nickname || currentUser;
+      document.getElementById('drawerPfpImg').src = userData.pfp || 'apple-touch-icon.JPEG?v=1';
+      document.getElementById('settingsPfpImg').src = userData.pfp || 'apple-touch-icon.JPEG?v=1';
+
+      const hasKey = Boolean((userData.apiKey || '').trim());
+      document.getElementById('drawerApiStatus').textContent = hasKey ? `Gemini (${userData.model})` : 'Offline Gematria mode';
+      document.getElementById('apiBadge').textContent = hasKey ? 'Saved' : 'Offline';
+      document.getElementById('apiBadge').className = 'text-[11px] px-2.5 py-0.5 rounded-full ' + (hasKey ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white/10');
+    }
+
+    function handlePfpFile(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        userData.pfp = reader.result;
+        saveUser();
+        applyUserUI();
+        showToast('Profile picture updated');
+      };
+      reader.readAsDataURL(f);
+    }
+    document.getElementById('pfpUploadInput').onchange = handlePfpFile;
+
+    function openSettings(tab = 'main') {
+      closeDrawer();
+      document.getElementById('settingsApiKey').value = userData.apiKey || '';
+      document.getElementById('settingsModel').value = userData.model || 'gemini-2.5-flash';
+      document.getElementById('settingsPersonality').value = userData.personality || 'Scholarly';
+      document.getElementById('settingsMemoryToggle').checked = userData.memoryEnabled !== false;
+      document.getElementById('settingsNickname').value = userData.nickname || currentUser;
+      document.getElementById('settingsAppearance').value = userData.appearance || 'dark';
+      document.getElementById('settingsAccent').value = userData.accent || 'sapphire';
+      document.getElementById('settingsLang').value = userData.lang || 'en-US';
+      document.getElementById('settingsAutoTts').checked = Boolean(userData.autoTts);
+      document.getElementById('settingsHaptics').checked = userData.haptics !== false;
+      renderSettingsMemories();
+      openModal('settingsModal');
+      if (tab === 'customize') document.getElementById('settingsCustomizeCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Reliable API key save + test
+    document.getElementById('saveApiBtn').onclick = () => {
+      userData.apiKey = document.getElementById('settingsApiKey').value.trim();
+      userData.model = document.getElementById('settingsModel').value;
+      saveUser();
+      applyUserUI();
+      showToast('API key saved');
+    };
+
+    document.getElementById('testApiBtn').onclick = async () => {
+      const key = document.getElementById('settingsApiKey').value.trim();
+      const model = document.getElementById('settingsModel').value;
+      const resEl = document.getElementById('apiTestResult');
+      if (!key) { resEl.textContent = 'Paste a Gemini API key first.'; return; }
+      userData.apiKey = key; userData.model = model; saveUser(); applyUserUI();
+      resEl.textContent = 'Testing connection...';
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK' }] }] })
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j?.error?.message || 'HTTP ' + r.status);
+        resEl.textContent = 'Connected! Gemini replied successfully.';
+      } catch (err) {
+        resEl.textContent = 'Test failed: ' + err.message;
+      }
+    };
+
+    // General bindings
+    ['settingsNickname','settingsAppearance','settingsAccent','settingsLang','settingsAutoTts','settingsHaptics','settingsPersonality','settingsMemoryToggle'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => {
+        userData.nickname = document.getElementById('settingsNickname').value.trim() || currentUser;
+        userData.appearance = document.getElementById('settingsAppearance').value;
+        userData.accent = document.getElementById('settingsAccent').value;
+        userData.lang = document.getElementById('settingsLang').value;
+        userData.autoTts = document.getElementById('settingsAutoTts').checked;
+        userData.haptics = document.getElementById('settingsHaptics').checked;
+        userData.personality = document.getElementById('settingsPersonality').value;
+        userData.memoryEnabled = document.getElementById('settingsMemoryToggle').checked;
+        saveUser();
+        applyUserUI();
+      });
+    });
+
+    function renderSettingsMemories() {
+      const list = document.getElementById('settingsMemoryList');
+      const mems = userData.memories || [];
+      list.innerHTML = mems.length ? mems.map((m, i) => `
+        <div class="flex items-center justify-between gap-2 text-xs glass-row rounded-xl px-3 py-1.5">
+          <span class="truncate">${esc(m)}</span>
+          <button onclick="removeMem(${i})" class="text-rose-300 cursor-pointer">✕</button>
+        </div>
+      `).join('') : '<div class="text-xs opacity-50">No saved memories yet.</div>';
+    }
+    window.removeMem = (i) => { userData.memories.splice(i, 1); saveUser(); renderSettingsMemories(); };
+    document.getElementById('memoryAddBtn').onclick = () => {
+      const v = document.getElementById('memoryAddInput').value.trim();
+      if (!v) return;
+      userData.memories.unshift(v);
+      document.getElementById('memoryAddInput').value = '';
+      saveUser(); renderSettingsMemories(); showToast('Memory added');
+    };
+
+    // Drawer
+    function openDrawer() { renderDrawer(); document.getElementById('sidebarDrawer').classList.add('open'); document.getElementById('drawerBackdrop').classList.remove('hidden'); }
+    function closeDrawer() { document.getElementById('sidebarDrawer').classList.remove('open'); document.getElementById('drawerBackdrop').classList.add('hidden'); }
+    document.getElementById('openDrawerBtn').onclick = openDrawer;
+    document.getElementById('drawerBackdrop').onclick = closeDrawer;
+    document.getElementById('drawerSearchToggle').onclick = () => {
+      const b = document.getElementById('drawerSearchBox');
+      b.classList.toggle('hidden');
+      document.getElementById('drawerSearchInput').focus();
+    };
+    document.getElementById('drawerSearchInput').oninput = renderDrawer;
+
+    function renderDrawer() {
+      const q = (document.getElementById('drawerSearchInput').value || '').toLowerCase();
+      const filtered = userData.chats.filter(c => c.title.toLowerCase().includes(q));
+      const pinned = filtered.filter(c => c.pinned);
+      const recents = filtered.filter(c => !c.pinned);
+
+      const row = (c) => `
+        <div onclick="selectChat('${c.id}')" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl cursor-pointer text-sm ${c.id === userData.activeChatId ? 'bg-white/15 font-medium' : 'hover:bg-white/10'}">
+          <span class="truncate flex-1">${esc(c.title)}</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="togglePin('${c.id}', event)" class="text-xs opacity-70 hover:opacity-100 cursor-pointer" title="Pin">📌</button>
+            <button onclick="renameChatItem('${c.id}', event)" class="text-xs opacity-70 hover:opacity-100 cursor-pointer" title="Rename">✎</button>
+            <button onclick="deleteChatItem('${c.id}', event)" class="text-xs text-rose-300 cursor-pointer" title="Delete">✕</button>
+          </div>
+        </div>`;
+
+      document.getElementById('drawerChatsList').innerHTML =
+        (pinned.length ? `<div><div class="text-[11px] font-semibold opacity-55 px-2 mb-1">Pinned</div>${pinned.map(row).join('')}</div>` : '') +
+        `<div><div class="text-[11px] font-semibold opacity-55 px-2 mb-1">Recents</div>${recents.map(row).join('') || '<div class="text-xs opacity-50 px-2">No recent chats</div>'}</div>`;
+    }
+
+    window.selectChat = (id) => { userData.activeChatId = id; saveUser(); closeDrawer(); renderFeed(); };
+    window.togglePin = (id, e) => { e.stopPropagation(); const c = userData.chats.find(x=>x.id===id); if(c){ c.pinned=!c.pinned; saveUser(); renderDrawer(); } };
+    window.renameChatItem = (id, e) => { e.stopPropagation(); const c = userData.chats.find(x=>x.id===id); const n = prompt('Rename chat:', c?.title||''); if(c && n?.trim()){ c.title=n.trim(); saveUser(); renderDrawer(); } };
+    window.deleteChatItem = (id, e) => {
+      e.stopPropagation();
+      userData.chats = userData.chats.filter(x=>x.id!==id);
+      if (!userData.chats.length) newChat(false);
+      else if (userData.activeChatId === id) userData.activeChatId = userData.chats[0].id;
+      saveUser(); renderDrawer(); renderFeed();
+    };
+
+    function newChat(close = true) {
+      const c = { id: 'c_' + Date.now(), title: 'New Chat', pinned: false, updatedAt: Date.now(), messages: [] };
+      userData.chats.unshift(c);
+      userData.activeChatId = c.id;
+      saveUser(); renderDrawer(); renderFeed();
+      if (close) closeDrawer();
+    }
+    document.getElementById('headerNewChatBtn').onclick = () => newChat(false);
+    document.getElementById('drawerNewChatFab').onclick = () => newChat(true);
+    document.getElementById('upgradeBtn').onclick = () => openModal('upgradeModal');
+
+    window.quickNav = (mode) => {
+      closeDrawer();
+      if (mode === 'calc') return openModal('calcModal');
+      if (mode === 'images') return document.getElementById('chatPhotoInput').click();
+      if (mode === 'library') runPrompt('Show common Hebrew words for numbers 18, 26, 36, 72, 86, 358, and 613.');
+      if (mode === 'explore') runPrompt('Explain Mispar Hechrechi, Mispar Siduri, and Mispar Katan with examples.');
+    };
+
+    // =========================================================
+    // CHAT FEED, GEMINI API & OFFLINE TWO-WAY GEMATRIA
     // =========================================================
     function getActiveChat() {
-      let chat = chats.find(c => c.id === activeChatId);
-      if (!chat) {
-        chat = createNewChat(false);
+      return userData.chats.find(c => c.id === userData.activeChatId) || userData.chats[0];
+    }
+
+    function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    function mdToHtml(md) {
+      let h = esc(md);
+      h = h.replace(/(\|.+\|\n\|[-:| ]+\|\n(?:\|.+\|\n?)+)/g, tbl => {
+        const rows = tbl.trim().split('\n').filter(r => !/^\|[-:| ]+\|$/.test(r));
+        const th = rows[0].split('|').slice(1,-1).map(c=>`<th>${c.trim()}</th>`).join('');
+        const tb = rows.slice(1).map(r=>`<tr>${r.split('|').slice(1,-1).map(c=>`<td>${c.trim()}</td>`).join('')}</tr>`).join('');
+        return `<table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table>`;
+      });
+      h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      h = h.replace(/(?:^[-*] .+(?:\n|$))+/gm, l => `<ul>${l.trim().split('\n').map(i=>`<li>${i.replace(/^[-*] /,'')}</li>`).join('')}</ul>`);
+      return h.split(/\n{2,}/).map(b => b.startsWith('<table')||b.startsWith('<ul') ? b : `<p>${b.replace(/\n/g,'<br>')}</p>`).join('');
+    }
+
+    function renderFeed() {
+      const chat = getActiveChat();
+      const feed = document.getElementById('chatFeed');
+      if (!chat.messages.length) {
+        feed.innerHTML = `
+          <div class="pt-14 sm:pt-20 pb-6 flex flex-col gap-3 max-w-md mx-auto w-full">
+            <button onclick="runPrompt('Calculate the Gematria of שלום')" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
+              <span>🔢</span><span>Gematria of <span class="hebrew-font font-semibold" dir="rtl">שלום</span></span>
+            </button>
+            <button onclick="runPrompt('18')" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
+              <span>🔍</span><span>Number lookup: 18, 26, 358</span>
+            </button>
+            <button onclick="document.getElementById('chatPhotoInput').click()" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
+              <span>🖼️</span><span>Analyze a Hebrew photo</span>
+            </button>
+            <button onclick="runPrompt('Explain חי (Chai) and its spiritual meaning')" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
+              <span>✏️</span><span>Explain a Hebrew word</span>
+            </button>
+          </div>`;
+        return;
       }
-      return chat;
-    }
 
-    function createNewChat(render = true) {
-      const chat = {
-        id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        title: 'New Chat',
-        updatedAt: Date.now(),
-        messages: [] // { role: 'user'|'model', text, imageDataUrl?, imageMimeType?, imageBase64? }
-      };
-      chats.unshift(chat);
-      activeChatId = chat.id;
-      localStorage.setItem(STORE_ACTIVE, activeChatId);
-      saveChats();
-      if (render) {
-        renderSidebar();
-        renderActiveChat();
-        closeSidebar();
-      }
-      return chat;
-    }
-
-    function switchChat(id) {
-      activeChatId = id;
-      localStorage.setItem(STORE_ACTIVE, id);
-      renderSidebar();
-      renderActiveChat();
-      closeSidebar();
-    }
-
-    function deleteChat(id, e) {
-      e.stopPropagation();
-      chats = chats.filter(c => c.id !== id);
-      if (activeChatId === id) {
-        activeChatId = chats[0]?.id || null;
-        if (!activeChatId) createNewChat(false);
-        else localStorage.setItem(STORE_ACTIVE, activeChatId);
-      }
-      saveChats();
-      renderSidebar();
-      renderActiveChat();
-      showToast('Chat deleted');
-    }
-
-    function renameChat(id, e) {
-      e.stopPropagation();
-      const chat = chats.find(c => c.id === id);
-      if (!chat) return;
-      const next = prompt('Rename chat:', chat.title);
-      if (next && next.trim()) {
-        chat.title = next.trim();
-        saveChats();
-        renderSidebar();
-        if (id === activeChatId) activeChatTitle.textContent = chat.title;
-      }
-    }
-
-    function renderSidebar() {
-      const todayStart = new Date().setHours(0, 0, 0, 0);
-      const todayChats = chats.filter(c => c.updatedAt >= todayStart);
-      const olderChats = chats.filter(c => c.updatedAt < todayStart);
-
-      const buildGroup = (label, list) => {
-        if (!list.length) return '';
-        const items = list.map(c => {
-          const active = c.id === activeChatId;
-          return `
-            <div onclick="switchChat('${c.id}')" class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl cursor-pointer transition ${active ? 'bg-white/20 border border-white/30' : 'hover:bg-white/10'}">
-              <div class="truncate text-xs sm:text-sm font-medium flex-1">${escapeHtml(c.title)}</div>
-              <div class="flex items-center gap-1 shrink-0 opacity-75">
-                <button onclick="renameChat('${c.id}', event)" class="w-6 h-6 rounded-full hover:bg-white/20 flex items-center justify-center" title="Rename">
-                  <svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                </button>
-                <button onclick="deleteChat('${c.id}', event)" class="w-6 h-6 rounded-full hover:bg-rose-500/30 flex items-center justify-center text-rose-200" title="Delete">
-                  <svg viewBox="0 0 24 24" class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6m5 0V4h4v2"/></svg>
-                </button>
+      feed.innerHTML = chat.messages.map((m, i) => {
+        if (m.role === 'user') {
+          return `<div class="flex justify-end"><div class="user-bubble px-4 py-2.5 max-w-[82%] text-sm">${m.photo ? `<img src="${m.photo}" class="rounded-2xl max-h-48 mb-2"/>` : ''}<div dir="auto">${esc(m.text)}</div></div></div>`;
+        }
+        return `
+          <div class="flex items-start gap-2.5">
+            <div class="accent-grad w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white hebrew-serif font-bold">ג</div>
+            <div class="flex-1 min-w-0">
+              <div class="glass-row rounded-3xl px-4 py-3 prose-ai text-sm" dir="auto">${mdToHtml(m.text)}</div>
+              <div class="flex gap-3 px-2 mt-1 text-[11px] opacity-65">
+                <button onclick="copyReply(${i})" class="cursor-pointer hover:opacity-100">Copy</button>
+                <button onclick="speakReply(${i})" class="cursor-pointer hover:opacity-100">Listen</button>
               </div>
             </div>
-          `;
-        }).join('');
-        return `<div><div class="text-[10px] uppercase tracking-wider opacity-55 px-2 mb-1.5 font-semibold">${label}</div><div class="space-y-1">${items}</div></div>`;
-      };
-
-      chatHistoryList.innerHTML = buildGroup('Today', todayChats) + buildGroup('Earlier', olderChats) ||
-        `<p class="text-xs opacity-50 text-center py-6">No saved chats yet.</p>`;
+          </div>`;
+      }).join('');
+      document.getElementById('chatScroll').scrollTop = 999999;
     }
 
-    function openSidebar() {
-      renderSidebar();
-      historySidebar.classList.add('open');
-      sidebarBackdrop.classList.remove('hidden');
-    }
-    function closeSidebar() {
-      historySidebar.classList.remove('open');
-      sidebarBackdrop.classList.add('hidden');
-    }
-
-    // =========================================================
-    // 5. LONG-TERM MEMORY SYSTEM
-    // =========================================================
-    function updateMemoryBadges() {
-      const count = memories.filter(m => m.active !== false).length;
-      el('sidebarMemoryCount').textContent = count;
-      el('headerMemoryDot').classList.toggle('hidden', count === 0 || !settings.memoryEnabled);
-    }
-
-    function detectAutoMemory(text) {
-      const patterns = [
-        /(?:please\s+)?remember\s+(?:that\s+)?(.+)/i,
-        /(?:don't|do not)\s+forget\s+(?:that\s+)?(.+)/i
-      ];
-      for (const re of patterns) {
-        const match = text.match(re);
-        if (match && match[1]) {
-          const fact = match[1].trim().replace(/[.?!]+$/, '');
-          if (fact.length >= 4 && fact.length <= 220) {
-            memories.unshift({ id: 'mem_' + Date.now(), text: fact, active: true });
-            saveMemories();
-            showToast('Saved to Long-Term Memory');
-            return true;
-          }
-        }
-      }
-      return false;
-    }
-
-    function renderMemoryList() {
-      memoryEnabledToggle.checked = settings.memoryEnabled;
-      if (!memories.length) {
-        memoryList.innerHTML = `<div class="text-center text-xs opacity-55 py-8">No memories saved yet.<br>Say "Remember that I prefer Mispar Katan" in chat or add one above.</div>`;
-        return;
-      }
-      memoryList.innerHTML = memories.map(m => `
-        <div class="liquid-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 flex-1 min-w-0">
-            <input type="checkbox" ${m.active !== false ? 'checked' : ''} onchange="toggleMemoryItem('${m.id}')" class="accent-emerald-400 w-4 h-4 shrink-0 cursor-pointer" />
-            <span class="text-xs sm:text-sm break-words ${m.active === false ? 'opacity-45 line-through' : ''}">${escapeHtml(m.text)}</span>
-          </div>
-          <button onclick="deleteMemoryItem('${m.id}')" class="w-7 h-7 rounded-full hover:bg-rose-500/25 flex items-center justify-center text-rose-200 shrink-0 cursor-pointer" title="Delete">
-            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-      `).join('');
-    }
-
-    window.toggleMemoryItem = (id) => {
-      const m = memories.find(x => x.id === id);
-      if (m) { m.active = m.active === false; saveMemories(); renderMemoryList(); }
+    window.copyReply = (i) => {
+      const txt = getActiveChat().messages[i]?.text || '';
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); showToast('Copied');
     };
-    window.deleteMemoryItem = (id) => {
-      memories = memories.filter(x => x.id !== id);
-      saveMemories(); renderMemoryList();
+    window.speakReply = (i) => {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance((getActiveChat().messages[i]?.text || '').replace(/[*#|]/g,' '));
+      u.lang = userData.lang || 'en-US';
+      window.speechSynthesis.speak(u);
     };
 
-    // =========================================================
-    // 6. RENDERING ACTIVE CHAT
-    // =========================================================
-    function renderWelcomeHTML() {
-      return `
-        <div class="flex flex-col items-center text-center pt-6 sm:pt-12 pb-6 px-2 msg-animate">
-          <div class="ai-avatar w-16 h-16 rounded-full flex items-center justify-center mb-4">
-            <span class="hebrew-serif text-3xl font-bold text-white leading-none">ג</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-1.5">Shalom! Ask Gematria AI</h2>
-          <p class="hebrew-font text-lg text-emerald-300 mb-3" dir="rtl">שלום! שאל כל דבר על גימטריה ועברית</p>
-          <p class="text-sm max-w-lg leading-relaxed mb-7" style="color: var(--text-secondary);">
-            Now with saved <strong>Recent Chats</strong>, automatic <strong>Long-Term Memory</strong>, <strong>Read Aloud</strong> audio, photo analysis, and a live Hebrew Gematria calculator.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl">
-            <button onclick="sendQuickPrompt('Calculate the Gematria of שלום (Shalom) and explain its deeper meaning.')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
-              <span>🕊️</span><span>Gematria of <span class="hebrew-font font-semibold" dir="rtl">שלום</span> (Shalom)</span>
-            </button>
-            <button onclick="sendQuickPrompt('What does חי (Chai = 18) mean and what words share its Gematria?')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
-              <span>✨</span><span>Meaning of <span class="hebrew-font font-semibold" dir="rtl">חי</span> (Chai = 18)</span>
-            </button>
-            <button onclick="sendQuickPrompt('Remember that I prefer seeing Mispar Hechrechi, Siduri, and Katan together.')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
-              <span>🧠</span><span>Save a Gematria Memory</span>
-            </button>
-            <button onclick="sendQuickPrompt('Compare Mispar Hechrechi, Siduri, and Katan with examples.')" class="liquid-glass-pill px-4 py-3 text-left text-sm flex items-center gap-3 cursor-pointer">
-              <span>🔢</span><span>Compare Gematria Ciphers</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    window.sendQuickPrompt = (text) => {
-      chatInput.value = text;
-      handleSend();
-    };
-
-    function renderActiveChat() {
-      const chat = getActiveChat();
-      activeChatTitle.textContent = chat.title === 'New Chat' ? 'Gematria & Hebrew AI' : chat.title;
-      chatMessages.innerHTML = '';
-
-      if (!chat.messages.length) {
-        chatMessages.innerHTML = renderWelcomeHTML();
-        return;
+    function offlineReply(text) {
+      const numMatch = text.trim().match(/^\d+$/);
+      if (numMatch) {
+        const n = Number(numMatch[0]);
+        const match = NUMBER_WORDS[n];
+        return `**Number Lookup: ${n}**\n\n- **Reduced (Katan):** ${reduceDigit(n)}\n- **Known Hebrew Match:** ${match ? `**${match}**` : 'No preset match in offline table (add a Gemini API key in Settings for broader matches).'}`;
       }
-
-      chat.messages.forEach((msg, idx) => {
-        if (msg.role === 'user') {
-          appendUserBubble(msg.text, msg.imageDataUrl);
-        } else {
-          const isLast = idx === chat.messages.length - 1;
-          appendAIBubble(msg.text, isLast);
-        }
-      });
-      scrollToBottom();
-    }
-
-    function appendUserBubble(text, imageDataUrl) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'flex justify-end msg-animate';
-      const isShort = !imageDataUrl && text && text.length < 48 && !text.includes('\n');
-      const bubble = document.createElement('div');
-      bubble.className = `user-pill-bubble ${isShort ? 'short-pill px-5 py-2.5' : 'px-4 py-3'} max-w-[85%] sm:max-w-[75%] text-sm sm:text-base leading-relaxed`;
-      if (imageDataUrl) {
-        const img = document.createElement('img');
-        img.src = imageDataUrl; img.className = 'rounded-2xl max-h-56 w-auto object-cover mb-2 border border-white/25';
-        bubble.appendChild(img);
+      const heb = text.match(/[\u0590-\u05FF]+/g);
+      if (heb) {
+        const phrase = heb.join(' ');
+        const g = calcGematria(phrase);
+        const rows = g.letters.map(l => `| ${l.ch} (${l.n}) | ${l.v} | ${l.o} | ${l.k} |`).join('\n');
+        return `### Gematria for **${phrase}**\n\n| Letter | Hechrechi | Siduri | Katan |\n|---|---|---|---|\n${rows}\n\n- **Total:** **${g.std}** (Ordinal: ${g.ord}, Katan: ${g.kat})`;
       }
-      if (text) {
-        const div = document.createElement('div');
-        div.setAttribute('dir', 'auto'); div.className = 'whitespace-pre-wrap break-words';
-        div.textContent = text;
-        bubble.appendChild(div);
-      }
-      wrapper.appendChild(bubble);
-      chatMessages.appendChild(wrapper);
+      return `Offline Gematria engine active. Type a **Hebrew word** or **number** (like \`18\` or \`26\`), or save a **Gemini API key** in **Settings** for full AI answers.`;
     }
 
-    function appendAIBubble(markdownText, showRegenerate = false) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'flex items-start gap-2.5 msg-animate';
+    async function callGemini(chat) {
+      const key = (userData.apiKey || '').trim();
+      const model = (userData.model || 'gemini-2.5-flash').trim();
+      const lastUser = [...chat.messages].reverse().find(m => m.role === 'user')?.text || '';
+      if (!key) return offlineReply(lastUser);
 
-      const avatar = document.createElement('div');
-      avatar.className = 'ai-avatar w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5';
-      avatar.innerHTML = `<span class="hebrew-serif text-sm font-bold text-white leading-none">ג</span>`;
-
-      const col = document.createElement('div');
-      col.className = 'flex-1 min-w-0';
-
-      const card = document.createElement('div');
-      card.className = 'liquid-glass rounded-[24px] px-4 py-3.5 ai-prose text-sm sm:text-base';
-      card.setAttribute('dir', 'auto');
-      card.innerHTML = renderMarkdown(markdownText);
-
-      const actions = document.createElement('div');
-      actions.className = 'flex items-center gap-3 mt-1.5 px-1.5';
-
-      const copyBtn = document.createElement('button');
-      copyBtn.className = 'text-[11px] opacity-65 hover:opacity-100 flex items-center gap-1 cursor-pointer';
-      copyBtn.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>`;
-      copyBtn.onclick = () => copyText(markdownText);
-
-      const ttsBtn = document.createElement('button');
-      ttsBtn.className = 'text-[11px] opacity-65 hover:opacity-100 flex items-center gap-1 cursor-pointer';
-      ttsBtn.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>Listen</span>`;
-      ttsBtn.onclick = () => speakText(markdownText);
-
-      actions.appendChild(copyBtn);
-      actions.appendChild(ttsBtn);
-
-      if (showRegenerate) {
-        const regenBtn = document.createElement('button');
-        regenBtn.className = 'text-[11px] opacity-65 hover:opacity-100 flex items-center gap-1 cursor-pointer';
-        regenBtn.innerHTML = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg><span>Regenerate</span>`;
-        regenBtn.onclick = handleRegenerate;
-        actions.appendChild(regenBtn);
-      }
-
-      col.appendChild(card); col.appendChild(actions);
-      wrapper.appendChild(avatar); wrapper.appendChild(col);
-      chatMessages.appendChild(wrapper);
-    }
-
-    function appendTyping() {
-      const div = document.createElement('div');
-      div.id = 'typingIndicator';
-      div.className = 'flex items-start gap-2.5 msg-animate';
-      div.innerHTML = `<div class="ai-avatar w-8 h-8 rounded-full flex items-center justify-center shrink-0"><span class="hebrew-serif text-sm font-bold text-white leading-none">ג</span></div><div class="liquid-glass rounded-full px-4 py-3 flex items-center gap-1.5"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
-      chatMessages.appendChild(div);
-      scrollToBottom();
-    }
-    function removeTyping() { el('typingIndicator')?.remove(); }
-
-    // =========================================================
-    // 7. GEMINI API + LONG-TERM MEMORY INJECTION + FALLBACK
-    // =========================================================
-    function buildSystemPrompt() {
-      const activeMems = settings.memoryEnabled ? memories.filter(m => m.active !== false) : [];
-      if (!activeMems.length) return BASE_SYSTEM_PROMPT;
-      const memBlock = activeMems.map((m, i) => `${i + 1}. ${m.text}`).join('\n');
-      return `${BASE_SYSTEM_PROMPT}\n\nUSER'S SAVED LONG-TERM MEMORY (keep these preferences & facts in mind naturally):\n${memBlock}`;
-    }
-
-    function generateFallback(userText) {
-      const hebrewMatch = userText.match(/[\u0590-\u05FF]+/g);
-      if (hebrewMatch && hebrewMatch.length) {
-        const phrase = hebrewMatch.join(' ');
-        const g = calculateGematria(phrase);
-        const rows = g.letters.map(l => `| ${l.char} (${l.name}) | ${l.val} | ${l.ord} | ${l.katan} |`).join('\n');
-        return `### Gematria Breakdown for **${phrase}**\n\n| Letter | Hechrechi | Siduri | Katan |\n|---|---|---|---|\n${rows}\n\n- **Standard (Hechrechi):** **${g.hechrechi}**\n- **Ordinal (Siduri):** **${g.siduri}**\n- **Reduced (Katan):** **${g.katan}**\n\n*(Add your Gemini API key in **Settings** for full deep AI commentary, Torah connections, and photo OCR.)*`;
-      }
-      if (/remember|don't forget/i.test(userText)) {
-        return `Got it! I saved that to your **Long-Term Memory** on this device so I'll remember it in future chats too. Tap the lightbulb icon anytime to view or edit your saved memories.`;
-      }
-      return `Shalom! Type any Hebrew word (like **שלום**, **חי**, or **אמת**) for an instant Gematria breakdown, or add your **Gemini API key** in **Settings** to unlock full ChatGPT-level conversations and photo reading.`;
-    }
-
-    async function requestAI(chat) {
-      const apiKey = (settings.apiKey || '').trim();
-      const model = (settings.model || 'gemini-2.5-flash').trim();
-      const lastUserText = [...chat.messages].reverse().find(m => m.role === 'user')?.text || '';
-
-      if (!apiKey) return generateFallback(lastUserText);
+      const memText = (userData.memoryEnabled !== false && userData.memories?.length)
+        ? '\nSaved user memories:\n' + userData.memories.map((m,i)=>`- ${m}`).join('\n') : '';
+      const sys = `You are a Gematria & Hebrew AI assistant. Style: ${userData.personality || 'Scholarly'}. Always verify Hebrew Gematria totals carefully.${memText}`;
 
       const contents = chat.messages.map(m => {
-        const parts = [];
-        if (m.text) parts.push({ text: m.text });
-        if (m.imageBase64) parts.push({ inlineData: { mimeType: m.imageMimeType || 'image/jpeg', data: m.imageBase64 } });
+        const parts = [{ text: m.text || 'Analyze this image.' }];
+        if (m.photoBase64) parts.push({ inlineData: { mimeType: m.photoMime || 'image/jpeg', data: m.photoBase64 } });
         return { role: m.role === 'user' ? 'user' : 'model', parts };
       });
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const payload = {
-        contents,
-        systemInstruction: { parts: [{ text: buildSystemPrompt() }] }
-      };
-
-      const delays = [1000, 2000];
-      for (let i = 0; i <= delays.length; i++) {
-        try {
-          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error('Empty reply');
-          return text;
-        } catch {
-          if (i < delays.length) await new Promise(r => setTimeout(r, delays[i]));
-          else return generateFallback(lastUserText);
-        }
-      }
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.error?.message || 'HTTP ' + res.status);
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || offlineReply(lastUser);
     }
 
-    async function handleSend() {
-      const text = chatInput.value.trim();
-      const img = pendingImage;
-      if (!text && !img) return;
+    window.runPrompt = async (presetText) => {
+      const inp = document.getElementById('chatInput');
+      const text = (presetText ?? inp.value).trim();
+      if (!text && !pendingPhoto) return;
+      haptic(10);
 
       const chat = getActiveChat();
-      if (!chat.messages.length) {
-        chat.title = (text || 'Photo Analysis').slice(0, 34);
-        activeChatTitle.textContent = chat.title;
-      }
+      if (!chat.messages.length) chat.title = (text || 'Photo').slice(0, 30);
 
-      if (text) detectAutoMemory(text);
+      const memMatch = text.match(/^(?:please\s+)?remember\s+(?:that\s+)?(.+)/i);
+      if (memMatch) { userData.memories.unshift(memMatch[1].trim()); showToast('Saved to memory'); }
 
       chat.messages.push({
         role: 'user',
-        text: text || 'Please read, translate, and analyze the Hebrew text in this photo.',
-        imageDataUrl: img?.dataUrl || null,
-        imageMimeType: img?.mimeType || null,
-        imageBase64: img?.base64 || null
+        text: text || 'Analyze this Hebrew image.',
+        photo: pendingPhoto?.dataUrl || null,
+        photoBase64: pendingPhoto?.base64 || null,
+        photoMime: pendingPhoto?.mime || null
       });
-      chat.updatedAt = Date.now();
-      saveChats();
+      inp.value = ''; inp.style.height = 'auto';
+      pendingPhoto = null; document.getElementById('photoPreviewPill').classList.add('hidden');
+      saveUser(); renderDrawer(); renderFeed();
 
-      chatInput.value = ''; chatInput.style.height = 'auto';
-      clearPendingImage();
-      sendBtn.disabled = true;
-
-      renderActiveChat();
-      appendTyping();
-      const reply = await requestAI(chat);
-      removeTyping();
+      let reply;
+      try { reply = await callGemini(chat); }
+      catch (e) { reply = offlineReply(text) + `\n\n*(API note: ${esc(e.message)})*`; }
 
       chat.messages.push({ role: 'model', text: reply });
       chat.updatedAt = Date.now();
-      saveChats();
-      renderSidebar();
-      renderActiveChat();
-      sendBtn.disabled = false;
-    }
+      saveUser(); renderFeed();
+      if (userData.autoTts) speakReply(chat.messages.length - 1);
+    };
 
-    async function handleRegenerate() {
-      const chat = getActiveChat();
-      if (chat.messages.length < 2) return;
-      if (chat.messages[chat.messages.length - 1].role === 'model') chat.messages.pop();
-      saveChats();
-      renderActiveChat();
-      appendTyping();
-      sendBtn.disabled = true;
-      const reply = await requestAI(chat);
-      removeTyping();
-      chat.messages.push({ role: 'model', text: reply });
-      chat.updatedAt = Date.now();
-      saveChats();
-      renderActiveChat();
-      sendBtn.disabled = false;
-    }
-
-    // =========================================================
-    // 8. PHOTO, KEYBOARDS, CALCULATOR & MODALS WIRING
-    // =========================================================
-    function clearPendingImage() {
-      pendingImage = null;
-      el('photoInput').value = '';
-      el('imagePreviewBar').classList.add('hidden');
-    }
-    el('uploadPhotoBtn').onclick = () => el('photoInput').click();
-    el('removeImageBtn').onclick = clearPendingImage;
-    el('photoInput').onchange = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = reader.result;
-        pendingImage = { base64: dataUrl.split(',')[1], mimeType: file.type || 'image/jpeg', dataUrl, name: file.name };
-        el('imagePreviewThumb').src = dataUrl;
-        el('imagePreviewName').textContent = file.name;
-        el('imagePreviewBar').classList.remove('hidden');
+    // Input & Photo & Mic
+    document.getElementById('sendBtn').onclick = () => runPrompt();
+    document.getElementById('chatInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runPrompt(); }
+    });
+    document.getElementById('plusMenuBtn').onclick = () => {
+      const strip = document.getElementById('hebrewStrip');
+      if (strip.classList.contains('hidden')) strip.classList.remove('hidden');
+      else document.getElementById('chatPhotoInput').click();
+    };
+    document.getElementById('chatPhotoInput').onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        pendingPhoto = { dataUrl: r.result, base64: r.result.split(',')[1], mime: f.type || 'image/jpeg' };
+        document.getElementById('photoPreviewImg').src = r.result;
+        document.getElementById('photoPreviewName').textContent = f.name;
+        document.getElementById('photoPreviewPill').classList.remove('hidden');
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(f);
+    };
+    document.getElementById('clearPhotoBtn').onclick = () => { pendingPhoto = null; document.getElementById('photoPreviewPill').classList.add('hidden'); };
+
+    document.getElementById('micBtn').onclick = () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Use keyboard mic on this device');
+      const rec = new SR();
+      rec.lang = userData.lang || 'he-IL';
+      rec.onresult = (ev) => {
+        const spoken = ev.results[0][0].transcript;
+        document.getElementById('chatInput').value = spoken;
+        runPrompt(spoken);
+      };
+      rec.start();
+      showToast('Listening...');
     };
 
-    function buildKeyboards() {
-      KEYBOARD_LETTERS.forEach(l => {
-        const s = document.createElement('button');
-        s.className = 'hebrew-font w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 text-base font-medium cursor-pointer';
-        s.textContent = l;
-        s.onclick = () => { chatInput.value += l; chatInput.focus(); };
-        el('quickHebrewStrip').appendChild(s);
+    // Hebrew strip + Calculator
+    const strip = document.getElementById('hebrewStrip');
+    KEY_LETTERS.forEach(ch => {
+      const b = document.createElement('button');
+      b.className = 'hebrew-font w-8 h-8 rounded-lg bg-white/10 text-sm cursor-pointer';
+      b.textContent = ch;
+      b.onclick = () => { document.getElementById('chatInput').value += ch; document.getElementById('chatInput').focus(); };
+      strip.appendChild(b);
+    });
 
-        const c = document.createElement('button');
-        c.className = 'liquid-glass-pill hebrew-font w-9 h-9 text-base font-semibold cursor-pointer flex items-center justify-center';
-        c.textContent = l;
-        c.onclick = () => { el('calcInput').value += l; updateCalc(); el('calcInput').focus(); };
-        el('calcKeyboard').appendChild(c);
-      });
+    document.getElementById('calcWordInput').oninput = (e) => {
+      const raw = e.target.value.trim();
+      const g = calcGematria(raw);
+      document.getElementById('calcStd').textContent = g.std;
+      document.getElementById('calcOrd').textContent = g.ord;
+      document.getElementById('calcKat').textContent = g.kat;
+      const numMatch = NUMBER_WORDS[Number(raw)];
+      document.getElementById('calcMatches').textContent = numMatch ? `Matches: ${numMatch}` : '';
+    };
+    document.getElementById('calcAskBtn').onclick = () => {
+      const v = document.getElementById('calcWordInput').value.trim();
+      closeModal('calcModal');
+      if (v) runPrompt(v);
+    };
+
+    function exportUserData() {
+      const blob = new Blob([JSON.stringify(userData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${currentUser}_gematria_backup.json`; a.click();
     }
-
-    function updateCalc() {
-      const g = calculateGematria(el('calcInput').value);
-      el('valHechrechi').textContent = g.hechrechi;
-      el('valSiduri').textContent = g.siduri;
-      el('valKatan').textContent = g.katan;
-      el('calcBreakdown').innerHTML = g.letters.length
-        ? g.letters.map(l => `<div class="liquid-glass-pill px-3 py-1.5 flex flex-col items-center leading-tight min-w-[46px]"><span class="hebrew-font text-lg font-bold">${l.char}</span><span class="text-[10px] text-emerald-300 font-semibold">${l.val}</span></div>`).join('')
-        : `<span class="text-xs opacity-50" dir="ltr">Enter Hebrew letters to see values...</span>`;
-    }
-
-    // Event bindings
-    sendBtn.onclick = handleSend;
-    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } });
-    chatInput.addEventListener('input', () => { chatInput.style.height = 'auto'; chatInput.style.height = Math.min(chatInput.scrollHeight, 128) + 'px'; });
-    el('toggleHebrewKbBtn').onclick = () => el('quickHebrewStrip').classList.toggle('hidden');
-
-    el('openSidebarBtn').onclick = openSidebar;
-    el('closeSidebarBtn').onclick = closeSidebar;
-    sidebarBackdrop.onclick = closeSidebar;
-    el('sidebarNewChatBtn').onclick = () => createNewChat(true);
-
-    // Memory Modal
-    const openMemory = () => { closeSidebar(); renderMemoryList(); memoryModal.classList.remove('hidden'); };
-    el('openMemoryBtn').onclick = openMemory;
-    el('openMemoryFromSidebar').onclick = openMemory;
-    el('closeMemoryBtn').onclick = () => memoryModal.classList.add('hidden');
-    memoryModal.onclick = (e) => { if (e.target === memoryModal) memoryModal.classList.add('hidden'); };
-    el('addMemoryBtn').onclick = () => {
-      const val = newMemoryInput.value.trim();
-      if (!val) return;
-      memories.unshift({ id: 'mem_' + Date.now(), text: val, active: true });
-      newMemoryInput.value = '';
-      saveMemories(); renderMemoryList();
-      showToast('Memory saved');
-    };
-    memoryEnabledToggle.onchange = () => { settings.memoryEnabled = memoryEnabledToggle.checked; saveSettings(); updateMemoryBadges(); };
-    el('clearMemoryBtn').onclick = () => { memories = []; saveMemories(); renderMemoryList(); showToast('Memory cleared'); };
-
-    // Settings Modal
-    const openSettings = () => {
-      closeSidebar();
-      apiKeyInput.value = settings.apiKey || '';
-      modelInput.value = settings.model || 'gemini-2.5-flash';
-      settingsModal.classList.remove('hidden');
-    };
-    el('openSettingsBtn').onclick = openSettings;
-    el('openSettingsFromSidebar').onclick = openSettings;
-    el('closeSettingsBtn').onclick = () => settingsModal.classList.add('hidden');
-    settingsModal.onclick = (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); };
-    el('saveSettingsBtn').onclick = () => {
-      settings.apiKey = apiKeyInput.value.trim();
-      settings.model = modelInput.value.trim() || 'gemini-2.5-flash';
-      saveSettings();
-      settingsModal.classList.add('hidden');
-      showToast('Settings saved');
-    };
-    el('exportDataBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify({ chats, memories }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'gematria_ai_backup.json'; a.click();
-      showToast('Backup exported');
-    };
-    el('wipeAllDataBtn').onclick = () => {
-      localStorage.removeItem(STORE_CHATS); localStorage.removeItem(STORE_ACTIVE); localStorage.removeItem(STORE_MEMORY);
-      chats = []; memories = []; activeChatId = null;
-      createNewChat(true); updateMemoryBadges(); settingsModal.classList.add('hidden');
-      showToast('App reset');
-    };
-
-    // Calc Modal
-    el('openCalcBtn').onclick = () => { el('calcModal').classList.remove('hidden'); el('calcInput').focus(); };
-    el('closeCalcBtn').onclick = () => el('calcModal').classList.add('hidden');
-    el('calcModal').onclick = (e) => { if (e.target === el('calcModal')) el('calcModal').classList.add('hidden'); };
-    el('calcInput').oninput = updateCalc;
-    el('calcClearBtn').onclick = () => { el('calcInput').value = ''; updateCalc(); };
-    el('sendCalcToChatBtn').onclick = () => {
-      const word = el('calcInput').value.trim();
-      if (!word) return showToast('Enter a Hebrew word first');
-      const g = calculateGematria(word);
-      el('calcModal').classList.add('hidden');
-      chatInput.value = `Explain the Gematria and deeper meaning of ${word} (Standard: ${g.hechrechi}, Ordinal: ${g.siduri}, Reduced: ${g.katan}).`;
-      handleSend();
-    };
-
-    // Theme
-    function applyTheme() {
-      const isLight = settings.theme === 'light';
-      document.body.classList.toggle('light-glass', isLight);
-      el('themeIconSun').classList.toggle('hidden', isLight);
-      el('themeIconMoon').classList.toggle('hidden', !isLight);
-    }
-    el('themeToggleBtn').onclick = () => {
-      settings.theme = settings.theme === 'light' ? 'dark' : 'light';
-      saveSettings(); applyTheme();
-    };
+    function clearUserChats() { userData.chats = []; newChat(false); showToast('Chats cleared'); }
 
     // Boot
-    applyTheme();
-    buildKeyboards();
-    updateCalc();
-    updateMemoryBadges();
-    getActiveChat();
-    renderSidebar();
-    renderActiveChat();
+    renderSavedAccounts();
+    if (currentUser) {
+      document.getElementById('authGate').classList.add('hidden');
+      loadUser(currentUser);
+    }
   </script>
 </body>
 </html>
