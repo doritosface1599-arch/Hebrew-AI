@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Gematria & Hebrew AI • גימטריה ועברית</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#04101f" />
+  <title>Gematria & Hebrew AI</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,41 +78,41 @@
 
     .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
       border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 48px rgba(0, 8, 22, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
     .glass-row {
       background: var(--glass-card);
       border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .pill-btn {
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
       border: 1px solid var(--glass-border);
       border-radius: 9999px;
-      transition: transform 0.16s ease, background 0.16s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
     }
+    .pill-btn:hover { background: rgba(255, 255, 255, 0.14); }
     .pill-btn:active { transform: scale(0.95); }
 
     .accent-grad {
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
       border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-2) 32%, transparent);
+      box-shadow:
+        0 8px 24px color-mix(in srgb, var(--accent-2) 34%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .user-bubble {
-      background: linear-gradient(135deg, rgba(30, 107, 230, 0.88), rgba(22, 160, 133, 0.86));
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 24px;
-    }
-
-    .drawer {
-      transform: translateX(-104%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .accent-grad:active { transform: scale(0.95); }
     .drawer.open { transform: translateX(0); }
 
     .scroll-thin::-webkit-scrollbar { width: 5px; }
@@ -184,45 +187,44 @@
 
     <!-- Quick Nav Items -->
     <div class="space-y-0.5 mb-4 text-sm">
-      <button onclick="quickNav('images')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
-        <span>🖼️</span><span>Images & OCR</span>
+      <button onclick="quickNav('images')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 cursor-pointer text-left transition">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Images & OCR</span>
       </button>
-      <button onclick="quickNav('calc')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
-        <span>🔢</span><span>Gematria Calculator</span>
+      <button onclick="quickNav('calc')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 cursor-pointer text-left transition">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+        <span>Calculator</span>
       </button>
-      <button onclick="quickNav('library')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
-        <span>📚</span><span>Number Lookup</span>
+      <button onclick="quickNav('library')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 cursor-pointer text-left transition">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Library</span>
       </button>
-      <button onclick="openSettings('customize')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
-        <span>🎛️</span><span>Customize</span>
+      <button onclick="openSettings('customize')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 cursor-pointer text-left transition">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span>Customize</span>
       </button>
-      <button onclick="quickNav('explore')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-white/10 cursor-pointer text-left">
-        <span>✦</span><span>Explore Ciphers</span>
+      <button onclick="quickNav('explore')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 cursor-pointer text-left transition">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Explore</span>
       </button>
     </div>
 
     <!-- Scrollable Pinned + Recents -->
     <div id="drawerChatsList" class="scroll-thin flex-1 overflow-y-auto space-y-4 px-1"></div>
 
-    <!-- Bottom Profile & Settings Bar (includes bottom-right PFP) -->
-    <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between gap-2 px-1 relative">
-      <button onclick="openSettings('main')" class="flex items-center gap-2.5 flex-1 min-w-0 py-1.5 px-2 rounded-2xl hover:bg-white/10 cursor-pointer text-left">
-        <div class="text-xs leading-tight flex-1 min-w-0">
-          <div id="drawerUserName" class="font-semibold truncate">Samuel</div>
-          <div id="drawerApiStatus" class="text-[10px] opacity-65 truncate">Checking API...</div>
-        </div>
+    <!-- Bottom Bar: New Chat Pill on left, PFP opens Settings on right -->
+    <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between gap-2 px-1">
+      <button id="drawerNewChatFab" class="accent-grad px-4 py-2.5 rounded-full text-xs font-semibold text-white flex items-center gap-2 cursor-pointer">
+        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>New Chat</span>
       </button>
 
-      <!-- Bottom-Right PFP Upload/Switch -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="drawerNewChatFab" class="accent-grad px-3.5 py-2 rounded-full text-xs font-semibold text-white flex items-center gap-1.5 cursor-pointer">
-          <span>✎</span><span>Chat</span>
-        </button>
-        <label class="relative w-9 h-9 rounded-full overflow-hidden border border-white/35 cursor-pointer shrink-0" title="Change profile picture">
-          <img id="drawerPfpImg" src="" alt="Profile" class="w-full h-full object-cover" />
-          <input id="pfpUploadInput" type="file" accept="image/*" class="hidden" />
-        </label>
-      </div>
+      <button onclick="openSettings('main')" class="flex items-center gap-2 py-1 pl-2.5 pr-1 rounded-full hover:bg-white/10 cursor-pointer transition" title="Open Settings">
+        <span id="drawerUserName" class="text-xs font-medium truncate max-w-[96px]">Guest</span>
+        <div class="w-9 h-9 rounded-full overflow-hidden border border-white/35 shrink-0">
+          <img id="drawerPfpImg" src="apple-touch-icon.JPEG?v=1" alt="Profile" class="w-full h-full object-cover" />
+        </div>
+      </button>
     </div>
   </aside>
 
@@ -240,7 +242,7 @@
         </button>
 
         <button id="upgradeBtn" class="pill-btn px-4 py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
-          <span class="text-emerald-300">✦</span>
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/></svg>
           <span>Upgrade</span>
         </button>
 
@@ -261,19 +263,29 @@
         <div id="photoPreviewPill" class="hidden pill-btn self-start px-3 py-1.5 flex items-center gap-2 text-xs">
           <img id="photoPreviewImg" src="" class="w-7 h-7 rounded-full object-cover" />
           <span id="photoPreviewName" class="truncate max-w-[160px]">photo.jpg</span>
-          <button id="clearPhotoBtn" class="opacity-75 hover:opacity-100 cursor-pointer">✕</button>
+          <button id="clearPhotoBtn" class="opacity-75 hover:opacity-100 cursor-pointer" aria-label="Remove photo">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
         </div>
 
         <div id="hebrewStrip" class="hidden glass rounded-2xl p-2 flex flex-wrap gap-1 justify-center" dir="rtl"></div>
 
+        <!-- Compact Popover for "+" Button -->
+        <div id="plusPopover" class="hidden glass self-start rounded-2xl p-1.5 flex flex-col gap-0.5 min-w-[190px]">
+          <button id="popoverPhotoBtn" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-medium text-left cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Upload Photo</span>
+          </button>
+          <button id="popoverKbBtn" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-medium text-left cursor-pointer">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"/></svg>
+            <span>Hebrew Keyboard</span>
+          </button>
+        </div>
+
         <div class="glass rounded-[28px] px-2.5 py-2 flex items-end gap-2 shadow-2xl">
           <input id="chatPhotoInput" type="file" accept="image/*" class="hidden" />
-          <button id="plusMenuBtn" class="pill-btn w-10 h-10 shrink-0 flex items-center justify-center text-xl cursor-pointer" title="Photo or Hebrew Keyboard">+</button>
-
-          <textarea id="chatInput" rows="1" dir="auto" placeholder="Ask Gematria AI or enter a number..." class="flex-1 bg-transparent border-0 outline-none resize-none text-sm sm:text-base py-2 px-1 max-h-32 leading-snug"></textarea>
-
-          <button id="micBtn" class="pill-btn w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer" title="Speak Hebrew or English">
-            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+          <button id="plusMenuBtn" class="pill-btn w-10 h-10 shrink-0 flex items-center justify-center cursor-pointer" title="Attach or Keyboard">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
           </button>
 
           <button id="sendBtn" class="accent-grad w-10 h-10 rounded-full shrink-0 flex items-center justify-center text-white cursor-pointer" title="Send">
@@ -289,16 +301,35 @@
        ======================================================= -->
   <div id="upgradeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-md">
     <div class="glass w-full max-w-sm rounded-[32px] p-6 text-center">
-      <div class="accent-grad w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">✦</div>
+      <div class="accent-grad w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 text-white">
+        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/></svg>
+      </div>
       <h3 class="text-xl font-semibold">Subscriptions Coming Soon</h3>
       <p class="text-xs mt-2 leading-relaxed" style="color: var(--text-muted);">
-        Pro Gematria cloud sync, voice-to-voice CarPlay-safe audio packs, and team family plans are on the way. For now, your free Gemini API key + offline engine are ready to use.
+        Pro Gematria cloud sync, expanded commentary packs, and family plans are on the way. Your free Gemini API key and offline engine are ready to use now.
       </p>
       <div class="glass-row rounded-2xl p-3.5 mt-4 text-left text-xs space-y-1.5">
         <div class="flex justify-between"><span>Cloud Sync</span><span class="text-emerald-300">Planned</span></div>
-        <div class="flex justify-between"><span>Expanded Kabbalah Lexicon</span><span class="text-emerald-300">Planned</span></div>
+        <div class="flex justify-between"><span>Expanded Lexicon</span><span class="text-emerald-300">Planned</span></div>
         <div class="flex justify-between"><span>Current Tier</span><span>Free + BYO Key</span></div>
       </div>
+      <button onclick="closeModal('upgradeModal')" class="accent-grad w-full py-2.5 rounded-full text-sm font-semibold text-white mt-5 cursor-pointer">Close</button>
+    </div>
+  </div>
+
+  <!-- =======================================================
+       5. FULL-SCREEN SETTINGS MODAL (iOS Grouped Style)
+       ======================================================= -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex flex-col glass safe-top safe-bottom">
+    <div class="max-w-xl w-full mx-auto flex items-center justify-between px-4 pb-3 border-b border-white/10">
+      <button onclick="closeModal('settingsModal')" class="pill-btn w-10 h-10 flex items-center justify-center cursor-pointer" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <h2 class="text-base font-semibold">Settings</h2>
+      <button onclick="showToast('All settings save automatically')" class="pill-btn w-10 h-10 flex items-center justify-center cursor-pointer" aria-label="Info">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </button>
+    </div>
       <button onclick="closeModal('upgradeModal')" class="accent-grad w-full py-2.5 rounded-full text-sm font-semibold text-white mt-5 cursor-pointer">Got it</button>
     </div>
   </div>
@@ -332,36 +363,36 @@
               <img id="settingsPfpImg" src="" class="w-9 h-9 rounded-full object-cover border border-white/30" />
               <div>
                 <div id="settingsAccountName" class="text-sm font-semibold">Samuel</div>
-                <div class="text-[11px] opacity-60">Private local profile</div>
-              </div>
-            </div>
-            <label class="pill-btn px-3 py-1 text-xs cursor-pointer">
-              Change PFP
+            <label class="pill-btn px-3 py-1.5 text-xs font-medium cursor-pointer">
+              Change Photo
               <input type="file" accept="image/*" onchange="handlePfpFile(event)" class="hidden" />
             </label>
           </div>
           <button onclick="switchAccountFlow()" class="w-full p-3.5 flex items-center gap-3 text-sm hover:bg-white/5 cursor-pointer text-left">
-            <span class="text-lg leading-none">+</span>
-            <span>Switch or add account</span>
+            <svg viewBox="0 0 24 24" class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add account</span>
           </button>
         </div>
 
-        <!-- Gemini API Key & Connection (Fixed Persistence) -->
+        <!-- Gemini API Key & Connection -->
         <div class="glass-row rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <div class="font-semibold text-sm">Gemini API Key</div>
+            <div class="font-semibold text-sm">API & AI Engine</div>
             <span id="apiBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10">Not set</span>
           </div>
-          <input id="settingsApiKey" type="password" autocomplete="off" placeholder="Paste Google AI Studio key" class="w-full glass-row rounded-2xl px-3.5 py-2.5 text-sm outline-none" />
+          <div class="relative flex items-center">
+            <input id="settingsApiKey" type="password" autocomplete="off" placeholder="Paste Google AI Studio key" class="w-full glass-row rounded-2xl pl-3.5 pr-12 py-2.5 text-sm outline-none" />
+            <button id="toggleApiVisBtn" type="button" class="absolute right-2.5 text-xs opacity-70 hover:opacity-100 px-1.5 py-1 cursor-pointer">Show</button>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select id="settingsModel" class="glass-row rounded-2xl px-3 py-2 text-xs outline-none bg-transparent">
-              <option value="gemini-2.5-flash" class="bg-slate-900">gemini-2.5-flash (Recommended)</option>
-              <option value="gemini-3.8-flash" class="bg-slate-900">gemini-3.8-flash</option>
-              <option value="gemini-2.5-flash-lite" class="bg-slate-900">gemini-2.5-flash-lite</option>
+              <option value="gemini-3.8-flash" class="bg-slate-900">gemini-3.8-flash (Default)</option>
+              <option value="gemini-3.5-flash-lite" class="bg-slate-900">gemini-3.5-flash-lite</option>
+              <option value="gemini-4-hydrogen" class="bg-slate-900">gemini-4-hydrogen</option>
             </select>
             <div class="flex gap-2">
               <button id="saveApiBtn" class="accent-grad flex-1 rounded-full text-xs font-semibold text-white py-2 cursor-pointer">Save Key</button>
-              <button id="testApiBtn" class="pill-btn flex-1 rounded-full text-xs font-semibold py-2 cursor-pointer">Test</button>
+              <button id="testApiBtn" class="pill-btn flex-1 rounded-full text-xs font-semibold py-2 cursor-pointer">Test Connection</button>
             </div>
           </div>
           <p id="apiTestResult" class="text-xs opacity-75"></p>
@@ -515,7 +546,7 @@
       nickname: name,
       pfp: 'apple-touch-icon.JPEG?v=1',
       apiKey: '',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.8-flash',
       personality: 'Scholarly',
       appearance: 'dark',
       accent: 'sapphire',
@@ -643,7 +674,6 @@
       document.getElementById('settingsPfpImg').src = userData.pfp || 'apple-touch-icon.JPEG?v=1';
 
       const hasKey = Boolean((userData.apiKey || '').trim());
-      document.getElementById('drawerApiStatus').textContent = hasKey ? `Gemini (${userData.model})` : 'Offline Gematria mode';
       document.getElementById('apiBadge').textContent = hasKey ? 'Saved' : 'Offline';
       document.getElementById('apiBadge').className = 'text-[11px] px-2.5 py-0.5 rounded-full ' + (hasKey ? 'bg-emerald-500/25 text-emerald-200' : 'bg-white/10');
     }
@@ -660,10 +690,11 @@
       };
       reader.readAsDataURL(f);
     }
-    document.getElementById('pfpUploadInput').onchange = handlePfpFile;
 
     function openSettings(tab = 'main') {
       closeDrawer();
+      document.getElementById('settingsApiKey').value = (userData.apiKey || '').trim();
+      document.getElementById('settingsModel').value = userData.model || 'gemini-3.8-flash';
       document.getElementById('settingsApiKey').value = userData.apiKey || '';
       document.getElementById('settingsModel').value = userData.model || 'gemini-2.5-flash';
       document.getElementById('settingsPersonality').value = userData.personality || 'Scholarly';
@@ -672,20 +703,20 @@
       document.getElementById('settingsAppearance').value = userData.appearance || 'dark';
       document.getElementById('settingsAccent').value = userData.accent || 'sapphire';
       document.getElementById('settingsLang').value = userData.lang || 'en-US';
-      document.getElementById('settingsAutoTts').checked = Boolean(userData.autoTts);
-      document.getElementById('settingsHaptics').checked = userData.haptics !== false;
-      renderSettingsMemories();
-      openModal('settingsModal');
-      if (tab === 'customize') document.getElementById('settingsCustomizeCard').scrollIntoView({ behavior: 'smooth' });
-    }
+    document.getElementById('toggleApiVisBtn').onclick = () => {
+      const inp = document.getElementById('settingsApiKey');
+      const btn = document.getElementById('toggleApiVisBtn');
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      btn.textContent = isPwd ? 'Hide' : 'Show';
+    };
 
-    // Reliable API key save + test
     document.getElementById('saveApiBtn').onclick = () => {
       userData.apiKey = document.getElementById('settingsApiKey').value.trim();
       userData.model = document.getElementById('settingsModel').value;
       saveUser();
       applyUserUI();
-      showToast('API key saved');
+      showToast(userData.apiKey ? 'API key saved' : 'API key cleared');
     };
 
     document.getElementById('testApiBtn').onclick = async () => {
@@ -765,10 +796,16 @@
       const row = (c) => `
         <div onclick="selectChat('${c.id}')" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl cursor-pointer text-sm ${c.id === userData.activeChatId ? 'bg-white/15 font-medium' : 'hover:bg-white/10'}">
           <span class="truncate flex-1">${esc(c.title)}</span>
-          <div class="flex items-center gap-1 shrink-0">
-            <button onclick="togglePin('${c.id}', event)" class="text-xs opacity-70 hover:opacity-100 cursor-pointer" title="Pin">📌</button>
-            <button onclick="renameChatItem('${c.id}', event)" class="text-xs opacity-70 hover:opacity-100 cursor-pointer" title="Rename">✎</button>
-            <button onclick="deleteChatItem('${c.id}', event)" class="text-xs text-rose-300 cursor-pointer" title="Delete">✕</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="togglePin('${c.id}', event)" class="opacity-65 hover:opacity-100 cursor-pointer p-1" title="Pin">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+            </button>
+            <button onclick="renameChatItem('${c.id}', event)" class="opacity-65 hover:opacity-100 cursor-pointer p-1" title="Rename">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </button>
+            <button onclick="deleteChatItem('${c.id}', event)" class="text-rose-300 opacity-75 hover:opacity-100 cursor-pointer p-1" title="Delete">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
           </div>
         </div>`;
 
@@ -834,19 +871,31 @@
       const feed = document.getElementById('chatFeed');
       if (!chat.messages.length) {
         feed.innerHTML = `
-          <div class="pt-14 sm:pt-20 pb-6 flex flex-col gap-3 max-w-md mx-auto w-full">
-            <button onclick="runPrompt('Calculate the Gematria of שלום')" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
-              <span>🔢</span><span>Gematria of <span class="hebrew-font font-semibold" dir="rtl">שלום</span></span>
-            </button>
-            <button onclick="runPrompt('18')" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
-              <span>🔍</span><span>Number lookup: 18, 26, 358</span>
-            </button>
-            <button onclick="document.getElementById('chatPhotoInput').click()" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
-              <span>🖼️</span><span>Analyze a Hebrew photo</span>
-            </button>
-            <button onclick="runPrompt('Explain חי (Chai) and its spiritual meaning')" class="flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/5 text-left text-sm cursor-pointer">
-              <span>✏️</span><span>Explain a Hebrew word</span>
-            </button>
+          <div class="pt-12 sm:pt-18 pb-6 flex flex-col items-center gap-6 max-w-md mx-auto w-full">
+            <div class="flex flex-col items-center text-center gap-2">
+              <div class="accent-grad w-14 h-14 rounded-full flex items-center justify-center">
+                <span class="hebrew-serif text-3xl font-bold text-white leading-none">ג</span>
+              </div>
+              <h1 class="text-lg font-semibold tracking-tight">Gematria & Hebrew AI</h1>
+            </div>
+            <div class="w-full flex flex-col gap-2">
+              <button onclick="runPrompt('Calculate the Gematria of שלום')" class="glass-row flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10 text-left text-sm cursor-pointer transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+                <span>Calculate a word's Gematria</span>
+              </button>
+              <button onclick="runPrompt('18')" class="glass-row flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10 text-left text-sm cursor-pointer transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <span>Reverse lookup a number</span>
+              </button>
+              <button onclick="document.getElementById('micBtn').click()" class="glass-row flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10 text-left text-sm cursor-pointer transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-teal-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                <span>Speak or dictate Hebrew</span>
+              </button>
+              <button onclick="runPrompt('Explain the meaning of חי (Chai) and its Torah significance')" class="glass-row flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/10 text-left text-sm cursor-pointer transition">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-sky-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Explain a Torah concept</span>
+              </button>
+            </div>
           </div>`;
         return;
       }
@@ -965,9 +1014,15 @@
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runPrompt(); }
     });
     document.getElementById('plusMenuBtn').onclick = () => {
-      const strip = document.getElementById('hebrewStrip');
-      if (strip.classList.contains('hidden')) strip.classList.remove('hidden');
-      else document.getElementById('chatPhotoInput').click();
+      document.getElementById('plusPopover').classList.toggle('hidden');
+    };
+    document.getElementById('popoverPhotoBtn').onclick = () => {
+      document.getElementById('plusPopover').classList.add('hidden');
+      document.getElementById('chatPhotoInput').click();
+    };
+    document.getElementById('popoverKbBtn').onclick = () => {
+      document.getElementById('plusPopover').classList.add('hidden');
+      document.getElementById('hebrewStrip').classList.toggle('hidden');
     };
     document.getElementById('chatPhotoInput').onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
